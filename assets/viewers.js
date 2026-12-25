@@ -9,8 +9,8 @@ const SITE={1:{c:0x5b9dff,dir:[-1.06,1.25,.92],note:'AF-2 is where coactivators 
 let site=1, sm=null;
 const glass=(c,o)=>mat(c,{transparent:true,opacity:o,depthWrite:false}), glowing=(c,i=0)=>mat(c,{emissive:c,emissiveIntensity:i});
 const aim=s=>{const[x,y,z]=SITE[s].dir;return[-Math.atan2(x,z),Math.atan2(y,Math.hypot(x,z))*.8]};
-const sv=viewer($('#v-sites'),13.2,async v=>{const m=await load('sites');
-  m.body0.material=glass(0x7199dc,.1); m.ribbon0.material=glowing(0x86a8dc,.14); m.lig.material=mat(0xffffff);
+const sv=viewer($('#v-sites'),14.4,async v=>{const m=await load('sites');
+  m.body0.material=glass(0x7199dc,.1); m.ribbon0.material=glowing(0x8296ad,.1); m.lig.material=mat(0xffffff);
   for(const s of[1,2,3]){m['body'+s].material=glass(SITE[s].c,.1);m['ribbon'+s].material=glowing(SITE[s].c);m['st'+s].material=new THREE.MeshStandardMaterial({color:SITE[s].c,emissive:SITE[s].c,emissiveIntensity:.22,roughness:.4,transparent:true,opacity:0})}
   v.g.add(...Object.values(m)); sm=m},
   (v,dt,t,held)=>{
