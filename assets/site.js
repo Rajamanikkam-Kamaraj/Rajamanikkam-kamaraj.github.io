@@ -36,14 +36,14 @@ function home(p,i,w,h){ // target position: inside the nucleus or in the ring of
 scene($('#cell'),(g,w,h,t)=>{
   const wob=(a,k)=>1+.022*Math.sin(3*a+k)+.016*Math.sin(5*a-k*1.7);
   g.beginPath();for(let a=0;a<=6.3;a+=.05){const r=wob(a,calm?1:t*.25);g.lineTo(w*.5+Math.cos(a)*w*.465*r,h*.5+Math.sin(a)*h*.455*r)}g.closePath();
-  g.fillStyle='#0d2a32';g.fill();g.strokeStyle='#3d6a74';g.lineWidth=2;g.stroke();
+  g.fillStyle='#141c3a';g.fill();g.strokeStyle='#4a5a96';g.lineWidth=2;g.stroke();
   const nx=w*.55,ny=h*.5,nr=h*.235;
-  g.beginPath();g.arc(nx,ny,nr,0,7);g.fillStyle='#17404c';g.fill();g.setLineDash([16,5]);g.strokeStyle='#6ea2ad';g.stroke();g.setLineDash([]);
-  if(rxr)for(let i=0;i<26;i++){const d=Math.sqrt(rnd(i+700))*nr*.85,a=rnd(i+800)*6.283;g.strokeStyle='#c3ccd2';g.lineWidth=2;g.beginPath();g.arc(nx+Math.cos(a)*d,ny+Math.sin(a)*d,5,0,7);g.stroke()}
-  const active=lig==='spa'&&rxr, c=active?'134,168,220':'255,182,72';
+  g.beginPath();g.arc(nx,ny,nr,0,7);g.fillStyle='#222f63';g.fill();g.setLineDash([16,5]);g.strokeStyle='#7f92d8';g.stroke();g.setLineDash([]);
+  if(rxr)for(let i=0;i<26;i++){const d=Math.sqrt(rnd(i+700))*nr*.85,a=rnd(i+800)*6.283;g.strokeStyle='#c9cfe6';g.lineWidth=2;g.beginPath();g.arc(nx+Math.cos(a)*d,ny+Math.sin(a)*d,5,0,7);g.stroke()}
+  const active=lig==='spa'&&rxr, c=active?'76,195,255':'255,111,177';
   pxr.forEach((p,i)=>{let[x,y]=home(p,i,w,h);if(!calm){x+=Math.sin(t*(.5+p.s)+i)*7;y+=Math.cos(t*(.6+p.s*.8)+i*2)*7}
     if(p.x===null||calm){p.x=x;p.y=y}const k=.018+.03*p.s;p.x+=(x-p.x)*k;p.y+=(y-p.y)*k;glow(g,p.x,p.y,4.4+2*p.s,c,.9)});
-  g.font="600 16px 'Source Sans 3',sans-serif";g.fillStyle='#b4cccc';g.textAlign='center';g.fillText('Nucleus',nx,ny-nr-12);g.fillText('Cytoplasm',w*.2,h*.53);
+  g.font="600 16px 'Source Sans 3',sans-serif";g.fillStyle='#c0c9ea';g.textAlign='center';g.fillText('Nucleus',nx,ny-nr-12);g.fillText('Cytoplasm',w*.2,h*.53);
 });
 function showFacts(){const f=facts[lig];$('#f-loc').textContent=f.loc;$('#f-coa').textContent=f.coa;$('#f-cor').textContent=f.cor;$('#f-rep').textContent=f.rep[+rxr];
   $$('[data-lig]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lig===lig));$('#rxr').setAttribute('aria-pressed',rxr);$('#rxr').textContent=rxr?'Remove RXRα':'Add RXRα'}
@@ -61,8 +61,8 @@ dose.oninput=setDose; setDose();
 scene($('#dots'),(g,w,h,t)=>{const cx=w/14,cy=h/9;
   for(let i=0;i<100;i++){const k=order[i],goal=i<left?1:0;life[i]+=(goal-life[i])*(calm?1:.07);
     const x=cx*(k%13)+cx+(k>=91?cx*2:0),y=cy*(Math.floor(k/13)+1)+(calm?0:Math.sin(t+k)*2),r=Math.min(cx,cy)*.19;
-    g.strokeStyle='#2c525c';g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
-    if(life[i]>.02)glow(g,x,y,r*(1+(1-life[i])*1.4),life[i]<.9&&!goal?'255,122,98':'134,168,220',life[i])}});
+    g.strokeStyle='#38457a';g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+    if(life[i]>.02)glow(g,x,y,r*(1+(1-life[i])*1.4),life[i]<.9&&!goal?'255,209,102':'76,195,255',life[i])}});
 
 // publications: search, filter, and new papers from ORCID
 const list=$('#pubs'), q=$('#q'), more=$('#more'); let f='all', all=false;

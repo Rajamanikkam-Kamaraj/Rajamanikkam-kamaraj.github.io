@@ -8,19 +8,19 @@ renderer.localClippingEnabled=true; renderer.toneMapping=THREE.ACESFilmicToneMap
 const world=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,100), mol=new THREE.Group(); world.add(mol);
 world.add(new THREE.HemisphereLight(0xcfe4ff,0x0b2a30,1.5));
 const key=new THREE.DirectionalLight(0xffffff,2.6); key.position.set(4,6,8); world.add(key);
-const rim=new THREE.DirectionalLight(0x4fd0c0,2.2); rim.position.set(-6,-2,-5); world.add(rim);
+const rim=new THREE.DirectionalLight(0x8a7dff,2.2); rim.position.set(-6,-2,-5); world.add(rim);
 
 const LIG=V(-.02,-.14,.7), plane=new THREE.Plane(), clip=[plane];
 const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.5,transparent:true,...o});
-const M={surf:mat(0x7199dc,{vertexColors:true,clippingPlanes:clip}), ribbon:mat(0x86a8dc,{vertexColors:true}), h12:mat(0xff7a62,{emissive:0xff5a3c,emissiveIntensity:.35}),
-  rxr:mat(0xaab5bf,{vertexColors:true}), lig:mat(0xffa52e,{emissive:0xff8a10,emissiveIntensity:.6,roughness:.4}), res:mat(0xe9f1ef,{depthTest:false})};
-const inside=new THREE.MeshBasicMaterial({color:0x173f50,toneMapped:false,side:THREE.BackSide,transparent:true,clippingPlanes:clip}); // back faces read as a solid cut
+const M={surf:mat(0x2fa8ec,{vertexColors:true,clippingPlanes:clip}), ribbon:mat(0x4cc3ff,{vertexColors:true}), h12:mat(0xffd166,{emissive:0xffd166,emissiveIntensity:.35}),
+  rxr:mat(0xc9cfe6,{vertexColors:true}), lig:mat(0xff4f9f,{emissive:0xff2f8c,emissiveIntensity:.6,roughness:.4}), res:mat(0xeef1fb,{depthTest:false})};
+const inside=new THREE.MeshBasicMaterial({color:0x1c2a5e,toneMapped:false,side:THREE.BackSide,transparent:true,clippingPlanes:clip}); // back faces read as a solid cut
 
 // soft round sprite, used for the ligand's halo and the drifting molecules
 const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.35,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:0xff9a2a,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.45})); halo.position.copy(LIG); halo.scale.setScalar(2.6); mol.add(halo);
-const lamp=new THREE.PointLight(0xffa437,6,3.2,1.6); lamp.position.copy(LIG); mol.add(lamp);
-const drift=Array.from({length:46},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:[0xffb648,0x7fd8b8,0x86a8dc][i%3],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.14+.3*Math.random()}));
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:0xff4f9f,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.45})); halo.position.copy(LIG); halo.scale.setScalar(2.6); mol.add(halo);
+const lamp=new THREE.PointLight(0xff4f9f,6,3.2,1.6); lamp.position.copy(LIG); mol.add(lamp);
+const drift=Array.from({length:46},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:[0xff6fb1,0x9c8cff,0x4cc3ff][i%3],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.14+.3*Math.random()}));
   s.userData=[(Math.random()-.5)*17,(Math.random()-.5)*11,-6+Math.random()*9,Math.random()*6.3]; s.scale.setScalar(.1+Math.random()**3*.75); world.add(s); return s});
 
 // one view per step. cut: how far in front of the ligand the receptor is sliced (large = whole)
