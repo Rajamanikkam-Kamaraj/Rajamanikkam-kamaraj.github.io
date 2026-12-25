@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {calm,$,load,mat,amber,viewer,ease} from './viewer.js';
+import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=1';
 const $$=s=>[...document.querySelectorAll(s)], press=(all,on)=>all.forEach(b=>b.setAttribute('aria-pressed',b===on));
 
 // allosteric sites on the surface; the chosen one glows. Vertex colour: r = ambient occlusion, g = site number / 4. Residues: Kamaraj et al., Cells 2022, 11, 2974

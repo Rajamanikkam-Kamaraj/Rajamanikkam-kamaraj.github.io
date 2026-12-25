@@ -70,7 +70,7 @@ function frame(t){
   renderer.render(world,cam);
   tags.forEach(({el,p,s})=>{const q=p.clone().applyMatrix4(mol.matrixWorld).project(cam);el.style.opacity=s===step&&Math.abs(now.dist-v.dist)<1.2?1:0;el.style.transform=`translate(${((q.x+1)/2*W+12).toFixed(1)}px,${((1-q.y)/2*H-12).toFixed(1)}px)`});
 }
-new GLTFLoader().load(new URL('pxr.glb',import.meta.url).href,g=>{
+new GLTFLoader().load(new URL('pxr.glb'+new URL(import.meta.url).search,import.meta.url).href,g=>{
   g.scene.traverse(o=>{if(o.isMesh){o.material=M[o.name];parts[o.name]=o}});
   mol.add(g.scene); const b=parts.surf.clone(); b.material=inside; parts.inside=b; mol.add(b);
   parts.surf.renderOrder=3; parts.res.renderOrder=4; parts.lig.renderOrder=5; // residues show through the cut, ligand on top

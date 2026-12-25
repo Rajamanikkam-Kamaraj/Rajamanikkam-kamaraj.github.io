@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 export const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, $=s=>document.querySelector(s);
-const loader=new GLTFLoader(), fetchModel=n=>loader.loadAsync(new URL(`targets/${n}.glb`,import.meta.url).href);
+const loader=new GLTFLoader(), fetchModel=n=>loader.loadAsync(new URL(`targets/${n}.glb${new URL(import.meta.url).search}`,import.meta.url).href);
 export const load=n=>fetchModel(n).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>fetchModel(n))).then(g=>{const m={};g.scene.traverse(o=>{if(o.isMesh)m[o.name]=o});return m});
 export const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.5,vertexColors:true,...o});
 export const amber=()=>new THREE.MeshStandardMaterial({color:0xffa52e,emissive:0xff8a10,emissiveIntensity:.6,roughness:.4});
