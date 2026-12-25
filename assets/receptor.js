@@ -23,13 +23,13 @@ const lamp=new THREE.PointLight(0xffa437,6,3.2,1.6); lamp.position.copy(LIG); mo
 const drift=Array.from({length:46},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,color:[0xffb648,0x7fd8b8,0x86a8dc][i%3],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.14+.3*Math.random()}));
   s.userData=[(Math.random()-.5)*17,(Math.random()-.5)*11,-6+Math.random()*9,Math.random()*6.3]; s.scale.setScalar(.1+Math.random()**3*.75); world.add(s); return s});
 
-// one view per step. cut: how far in front of the ligand the receptor is sliced (large = whole)
+// one view per step, chosen by data-view in the page. cut: how far in front of the ligand the receptor is sliced (large = whole)
 const views=[
   {yaw:-.35,pitch:.12,dist:15.5,cut:.42,surf:1,ribbon:0,rxr:0,res:0,x:0,y:0,spin:1},
   {yaw:.75,pitch:.2,dist:17.5,cut:5,surf:1,ribbon:0,rxr:0,res:0,x:0,y:0,spin:1},
   {yaw:.1,pitch:.1,dist:9.6,cut:.5,surf:1,ribbon:0,rxr:0,res:1,x:0,y:0,spin:0},
   {yaw:.25,pitch:.05,dist:17,cut:5,surf:.1,ribbon:1,rxr:1,res:0,x:1.2,y:.7,spin:0}];
-const now={...views[0]}; let spin=0, drag={yaw:0,pitch:0}, held=null;
+const viewOf=i=>+steps[i].dataset.view, now={...views[viewOf(0)]}; let spin=0, drag={yaw:0,pitch:0}, held=null;
 const tags=[['W299',V(.56,-.43,.02),2],['Q285',V(-.21,-.21,.13),2],['F288',V(.28,.11,.16),2],['Ligand',V(.35,-.5,1),2],['α12',V(-.78,.57,1.52),3],['PXR',V(1.4,1.2,0),3],['RXRα',V(-3.2,-2.4,-.5),3]]
   .map(([t,p,s])=>{const el=document.createElement('span');el.textContent=t;document.getElementById('labels').append(el);return{el,p,s}});
 
@@ -45,7 +45,7 @@ if(!calm){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;m
 let W=0,H=0;
 function size(){W=stage.clientWidth;H=stage.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(W,H,false);cam.aspect=W/H;
   const wide=W>820; wide?cam.setViewOffset(W,H,-W*.2,0,W,H):cam.setViewOffset(W,H,0,H*.2,W,H); cam.updateProjectionMatrix()}
-const progress=()=>{const y=innerHeight*.5;let i=0;steps.forEach((s,k)=>{if(s.getBoundingClientRect().top<y)i=k});return i};
+const progress=()=>{const y=innerHeight*.5;let i=0;steps.forEach((s,k)=>{if(s.getBoundingClientRect().top<y)i=k});return viewOf(i)};
 
 const parts={}; let last=0, visible=true;
 const fade=(n,o)=>{const m=parts[n];M[n].opacity=o;m.visible=o>.01;M[n].depthWrite=o>.6};
@@ -66,7 +66,7 @@ function frame(t){
   drift.forEach(s=>{const[x,y,z,f]=s.userData,a=calm?0:t*.00012,o=s.away??={x:0,y:0},near=(z+7)*.13; // nearer dots travel further
     const px=x+Math.sin(a*2+f)*1.1+look.x*near,py=y+Math.cos(a*1.6+f*2)*.9-look.y*near,q=(z-cam.position.z)/ray.z,dx=px-ray.x*q,dy=py-ray.y*q,d=Math.hypot(dx,dy)||1,push=mouse.on&&d<2.2?(2.2-d)*.7/d:0;
     o.x+=(dx*push-o.x)*m;o.y+=(dy*push-o.y)*m;s.position.set(px+o.x,py+o.y,z)});
-  if(!step)cover.style.translate=`${(-look.x*14).toFixed(1)}px ${(-look.y*9).toFixed(1)}px`;
+  if(cover)cover.style.translate=`${(-look.x*14).toFixed(1)}px ${(-look.y*9).toFixed(1)}px`;
   renderer.render(world,cam);
   tags.forEach(({el,p,s})=>{const q=p.clone().applyMatrix4(mol.matrixWorld).project(cam);el.style.opacity=s===step&&Math.abs(now.dist-v.dist)<1.2?1:0;el.style.transform=`translate(${((q.x+1)/2*W+12).toFixed(1)}px,${((1-q.y)/2*H-12).toFixed(1)}px)`});
 }

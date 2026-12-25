@@ -1,9 +1,5 @@
-// moving background and entrances for the About section
+// moving background of the About section
 const over=document.querySelector('.over'), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!calm){
-  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.orbit,.night,.me h2,.me h3,.me p,.path li,.over .sub,.collab li,.path,.finds>li,.news>li').forEach(el=>{el.classList.add('wait',...el.matches('.path')?[]:['rise']);el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)*90+'ms');seen.observe(el)});
-}
 const cv=over.querySelector('canvas'), g=cv.getContext('2d'), TONE=['217,119,87','212,162,127','106,155,204','120,140,93'], mouse={x:-999,y:-999}; let w,h,on=false;
 // each shape is a ring skeleton: number of fused hexagons, position, size, speed
 const rnd=i=>{const x=Math.sin(i*91.7+4.2)*43758.5;return x-Math.floor(x)};

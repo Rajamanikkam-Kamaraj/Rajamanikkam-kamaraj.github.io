@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PXR · Rajamanikkam Kamaraj</title>
+<meta name="description" content="Three residues, helix 12 and a partner protein decide what a ligand does to the pregnane X receptor.">
+<meta name="theme-color" content="#07161b">
+<meta property="og:title" content="PXR · Rajamanikkam Kamaraj">
+<meta property="og:description" content="Three residues, helix 12 and a partner protein decide what a ligand does to the pregnane X receptor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajamanikkam-kamaraj.github.io/pxr.html">
+<meta property="og:image" content="https://rajamanikkam-kamaraj.github.io/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="inner family">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar solid">
+  <a class="brand" href="index.html">Rajamanikkam Kamaraj</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="about.html">About</a><div class="drop"><a href="research.html" class="in">Research</a><div class="under"><a href="pxr.html" aria-current="page">PXR</a><a href="allosteric.html">Allosteric sites</a><a href="protacs.html">PROTACs</a><a href="peptixr.html">PEPTIXR</a><a href="regeneration.html">Regeneration</a></div></div><a href="publications.html">Publications</a><a href="press.html">Media &amp; Press</a><a href="contact.html">Work with me</a></nav>
+</header>
+<main id="main">
+<section class="act" aria-label="The pregnane X receptor in three dimensions">
+  <div class="pin"><div class="stage"><canvas id="receptor" role="img" aria-label="Interactive 3D structure of the pregnane X receptor, cut open to show an antagonist glowing in its binding pocket"></canvas><div id="labels" aria-hidden="true"></div></div></div>
+  <div class="step" data-view="2"><div class="copy">
+    <h1>Three residues decide the outcome</h1>
+    <p>Cut the receptor open and the ligand sits in a large, greasy pocket. MI891, the antagonist we reported in 2025, holds on to tryptophan 299 and glutamine 285.</p>
+    <p>Mutations at Q285, W299 and F288 turned MI891 from an antagonist into a full agonist.</p>
+  </div></div>
+  <div class="step" data-view="3"><div class="copy">
+    <h2>Helix 12 and a partner</h2>
+    <p>The <b class="c-helix">red helix, α12</b>, forms the surface where other proteins dock to turn genes on. PXR works in a pair with <b class="c-partner">RXRα</b>.</p>
+    <p>Our simulations showed that two antagonists disturb this region in different ways. What that means for a cell comes next.</p>
+    <p class="source">Structure: PXR bound to the antagonist SJPYT-331, <a href="https://www.rcsb.org/structure/8SVT" target="_blank" rel="noopener">PDB 8SVT</a>. RXRα placed by superposition of <a href="https://www.rcsb.org/structure/4J5X" target="_blank" rel="noopener">4J5X</a>.</p>
+  </div></div>
+</section>
+<section class="wide">
+  <div class="split" id="mechanism">
+    <div>
+      <h2>Two antagonists, two ways to silence PXR</h2>
+      <p>PXR inhibition was long described as an on/off switch. We compared SPA70 with our compound MI891 and found that each one stops the receptor by its own route. Pick a ligand, then add the partner protein.</p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Ligand"><button data-lig="spa" aria-pressed="false">SPA70</button><button data-lig="mi" aria-pressed="true">MI891</button></div>
+        <button class="toggle" id="rxr" aria-pressed="false">Add RXRα</button>
+      </div>
+      <dl class="facts" aria-live="polite">
+        <div><dt>PXR location</dt><dd id="f-loc"></dd></div>
+        <div><dt>Coactivator</dt><dd id="f-coa"></dd></div>
+        <div><dt>Corepressors</dt><dd id="f-cor"></dd></div>
+        <div><dt>Repression</dt><dd id="f-rep"></dd></div>
+      </dl>
+      <p><a href="https://doi.org/10.1002/anie.8640903" target="_blank" rel="noopener">Read the paper in Angewandte Chemie, 2026 (open access)</a></p>
+    </div>
+    <figure><canvas id="cell" role="img" aria-label="Schematic liver cell. Glowing dots are PXR molecules."></canvas>
+      <figcaption>Schematic of a liver cell. Each dot is a PXR molecule. Positions show the direction of the published result, not measured ratios.</figcaption></figure>
+  </div>
+
+</section>
+</main>
+<nav class="next" aria-label="Next page"><a href="allosteric.html"><span>Next</span> Allosteric sites</a></nav>
+<footer>© 2026 Rajamanikkam Kamaraj</footer>
+<script src="assets/site.js?v=2" defer></script>
+<script src="assets/cell.js?v=2" defer></script>
+<script type="module" src="assets/receptor.js?v=2"></script>
+</body>
+</html>

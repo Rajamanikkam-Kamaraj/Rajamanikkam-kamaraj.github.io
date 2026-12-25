@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PEPTIXR · Rajamanikkam Kamaraj</title>
-<meta name="description" content="PEPTIXR: designing mini-protein and peptide binders for a nuclear receptor with generative AI and molecular dynamics.">
+<meta name="description" content="Designing mini-protein binders for a nuclear receptor with generative AI and a supercomputer.">
 <meta name="theme-color" content="#07161b">
-<meta property="og:title" content="PEPTIXR · mini-protein binder design">
-<meta property="og:description" content="Designing mini-proteins that grip a nuclear receptor.">
+<meta property="og:title" content="PEPTIXR · Rajamanikkam Kamaraj">
+<meta property="og:description" content="Designing mini-protein binders for a nuclear receptor with generative AI and a supercomputer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rajamanikkam-kamaraj.github.io/peptixr.html">
 <meta property="og:image" content="https://rajamanikkam-kamaraj.github.io/assets/poster.jpg">
@@ -15,12 +15,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
-<body>
-<header class="bar solid plain"><a class="brand" href="index.html">Rajamanikkam Kamaraj</a><div><a href="index.html#research">Research</a><a href="index.html#contact">Work with me</a></div></header>
-<main class="wide lab">
+<body class="inner family">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar solid">
+  <a class="brand" href="index.html">Rajamanikkam Kamaraj</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="about.html">About</a><div class="drop"><a href="research.html" class="in">Research</a><div class="under"><a href="pxr.html">PXR</a><a href="allosteric.html">Allosteric sites</a><a href="protacs.html">PROTACs</a><a href="peptixr.html" aria-current="page">PEPTIXR</a><a href="regeneration.html">Regeneration</a></div></div><a href="publications.html">Publications</a><a href="press.html">Media &amp; Press</a><a href="contact.html">Work with me</a></nav>
+</header>
+<main id="main">
+<section class="wide lab">
   <div class="split">
     <div>
       <h1>PEPTIXR</h1>
@@ -34,7 +40,8 @@
   </div>
   <section aria-labelledby="mini" style="margin-top:clamp(70px,9vw,130px)">
     <h2 id="mini">What a mini-protein binder looks like</h2>
-    <p>Twelve that were designed on a computer, then made and solved in the lab. Point at one to speed it up.</p>
+    <p>A mini-protein has roughly 40 to 120 amino acids, enough to fold into a firm shape that grips its target. I lead a project that uses generative AI and a supercomputer to design binders for a nuclear receptor (NR).</p>
+    <p>The twelve below were designed on a computer, then made and solved in the lab. Point at one to speed it up.</p>
     <div class="binders"><canvas role="img" aria-label="Designed mini-proteins, each turning on its own"></canvas><ul>
       <li><div class="spot" data-pdb="7JZU"></div><h3>LCB1</h3><p>SARS-CoV-2 spike</p><a href="https://www.rcsb.org/structure/7JZU" target="_blank" rel="noopener">PDB 7JZU</a></li>
       <li><div class="spot" data-pdb="5VLI"></div><h3>HB1.6928.2.3</h3><p>Influenza hemagglutinin</p><a href="https://www.rcsb.org/structure/5VLI" target="_blank" rel="noopener">PDB 5VLI</a></li>
@@ -65,11 +72,14 @@
   <section class="contact" aria-labelledby="partner" style="margin-top:clamp(70px,9vw,130px)">
     <h2 id="partner">Looking for a partner</h2>
     <p>The next step is experimental: making the mini-proteins, measuring binding, and getting them into cells. If your group or company can make or fund that part, write to me.</p>
-    <p class="links"><a class="btn" href="mailto:rajamanikkamk6@gmail.com?subject=PEPTIXR%20collaboration">Write about PEPTIXR</a><a class="btn quiet" href="index.html#research">Back to my research</a></p>
+    <p class="links"><a class="btn" href="mailto:rajamanikkamk6@gmail.com?subject=PEPTIXR%20collaboration">Write about PEPTIXR</a><a class="btn quiet" href="research.html">Back to my research</a></p>
   </section>
+</section>
 </main>
+<nav class="next" aria-label="Next page"><a href="regeneration.html"><span>Next</span> Regeneration</a></nav>
 <footer>© 2026 Rajamanikkam Kamaraj</footer>
-<script type="module" src="assets/peptixr.js?v=1"></script>
-<script type="module" src="assets/binders.js?v=1"></script>
+<script src="assets/site.js?v=2" defer></script>
+<script type="module" src="assets/peptixr.js?v=2"></script>
+<script type="module" src="assets/binders.js?v=2"></script>
 </body>
 </html>

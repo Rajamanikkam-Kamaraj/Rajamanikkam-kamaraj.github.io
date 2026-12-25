@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allosteric sites · Rajamanikkam Kamaraj</title>
+<meta name="description" content="Sites outside the main pocket of PXR, and positive allosteric modulators of the serotonin receptor 5-HT2C.">
+<meta name="theme-color" content="#07161b">
+<meta property="og:title" content="Allosteric sites · Rajamanikkam Kamaraj">
+<meta property="og:description" content="Sites outside the main pocket of PXR, and positive allosteric modulators of the serotonin receptor 5-HT2C.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajamanikkam-kamaraj.github.io/allosteric.html">
+<meta property="og:image" content="https://rajamanikkam-kamaraj.github.io/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="inner family">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar solid">
+  <a class="brand" href="index.html">Rajamanikkam Kamaraj</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="about.html">About</a><div class="drop"><a href="research.html" class="in">Research</a><div class="under"><a href="pxr.html">PXR</a><a href="allosteric.html" aria-current="page">Allosteric sites</a><a href="protacs.html">PROTACs</a><a href="peptixr.html">PEPTIXR</a><a href="regeneration.html">Regeneration</a></div></div><a href="publications.html">Publications</a><a href="press.html">Media &amp; Press</a><a href="contact.html">Work with me</a></nav>
+</header>
+<main id="main">
+<section class="wide">
+  <div class="split flip" id="allosteric">
+    <div>
+      <h1>Sites outside the pocket</h1>
+      <p>PXR’s main pocket is so large and adaptable that selective antagonists are hard to find. In <cite>Cells</cite> (2022) we mapped three other places where a small molecule could act.</p>
+      <div class="controls"><div class="seg sites" role="group" aria-label="Allosteric site"><button data-site="1" aria-pressed="true">AF-2</button><button data-site="2" aria-pressed="false">BF-3</button><button data-site="3" aria-pressed="false">Site III</button></div></div>
+      <p id="site-note" aria-live="polite"></p>
+      <p><a href="https://doi.org/10.3390/cells11192974" target="_blank" rel="noopener">Read the paper in Cells, 2022 (open access)</a></p>
+    </div>
+    <figure><canvas id="v-sites" class="v3d" role="img" aria-label="PXR surface with three allosteric sites; the chosen one glows in blue, orange or red"></canvas></figure>
+  </div>
+
+  <div class="split" id="ht2c">
+    <div>
+      <h2>5-HT2C, a receptor that curbs appetite</h2>
+      <p>I first worked on allosteric drugs at Dr. Reddy’s Institute of Life Sciences, in an anti-obesity project on the serotonin receptor 5-HT2C. I screened for modulators in living cells with luciferase assays.</p>
+      <p>Lorcaserin, a drug that switches 5-HT2C on directly, was approved against obesity and later <a href="https://doi.org/10.3390/nu15061449" target="_blank" rel="noopener">withdrawn</a>. An allosteric drug takes another route: it binds away from serotonin’s own pocket and tunes the natural signal.</p>
+      <p>I also took part in a study of new 5-HT2C agonists: <a href="https://doi.org/10.1016/j.bioorg.2021.105380" target="_blank" rel="noopener">Bioorganic Chemistry, 2021</a>.</p>
+    </div>
+    <figure><canvas id="v-ht2c" class="v3d" role="img" aria-label="Rotating 3D structure of the serotonin receptor 5-HT2C"></canvas>
+      <figcaption>5-HT2C with ergotamine in the main pocket, <a href="https://www.rcsb.org/structure/6BQG" target="_blank" rel="noopener">PDB 6BQG</a>. Drag to turn it.</figcaption></figure>
+  </div>
+
+  <div class="split flip" id="paam">
+    <div>
+      <h2>PAM and PAAM: turning the volume up</h2>
+      <p>A positive allosteric modulator (PAM) boosts serotonin. An agonist-PAM (PAAM) boosts it too, and can also start a signal alone. Choose one, then take serotonin away.</p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Modulator"><button data-mod="none" aria-pressed="false">No modulator</button><button data-mod="pam" aria-pressed="true">PAM</button><button data-mod="paam" aria-pressed="false">PAAM</button></div>
+        <button class="toggle" id="ser" aria-pressed="true">Serotonin</button>
+      </div>
+      <p id="mod-note" aria-live="polite"></p>
+      <p>A published 5-HT2C PAM reduced food intake in rodents: <a href="https://doi.org/10.1021/acs.jmedchem.7b00994" target="_blank" rel="noopener">García-Cárceles et al., Journal of Medicinal Chemistry, 2017</a>.</p>
+    </div>
+    <figure><canvas id="pam-fig" role="img" aria-label="Drawing of a receptor in a cell membrane, with a curve of signal against serotonin that changes with the modulator"></canvas>
+      <figcaption>Concept drawing. The curves are not measured data, and the place where the modulator sits is only indicated.</figcaption></figure>
+  </div>
+</section>
+</main>
+<nav class="next" aria-label="Next page"><a href="protacs.html"><span>Next</span> PROTACs</a></nav>
+<footer>© 2026 Rajamanikkam Kamaraj</footer>
+<script src="assets/site.js?v=2" defer></script>
+<script src="assets/pam.js?v=2" defer></script>
+<script type="module" src="assets/sites.js?v=2"></script>
+</body>
+</html>

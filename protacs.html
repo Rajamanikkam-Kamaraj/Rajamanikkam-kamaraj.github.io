@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTACs · Rajamanikkam Kamaraj</title>
+<meta name="description" content="How a PROTAC joins two proteins, and how MI1013 removes PXR from liver cells.">
+<meta name="theme-color" content="#07161b">
+<meta property="og:title" content="PROTACs · Rajamanikkam Kamaraj">
+<meta property="og:description" content="How a PROTAC joins two proteins, and how MI1013 removes PXR from liver cells.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajamanikkam-kamaraj.github.io/protacs.html">
+<meta property="og:image" content="https://rajamanikkam-kamaraj.github.io/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="inner family">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar solid">
+  <a class="brand" href="index.html">Rajamanikkam Kamaraj</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="about.html">About</a><div class="drop"><a href="research.html" class="in">Research</a><div class="under"><a href="pxr.html">PXR</a><a href="allosteric.html">Allosteric sites</a><a href="protacs.html" aria-current="page">PROTACs</a><a href="peptixr.html">PEPTIXR</a><a href="regeneration.html">Regeneration</a></div></div><a href="publications.html">Publications</a><a href="press.html">Media &amp; Press</a><a href="contact.html">Work with me</a></nav>
+</header>
+<main id="main">
+<section class="wide">
+  <div class="split" id="protac">
+    <div>
+      <h1>PROTACs bring two proteins together</h1>
+      <p>A PROTAC has two ends. One holds the <b class="c-target">target</b>, the other holds an <b class="c-ligase">E3 ligase</b>. Held side by side, the ligase tags the target for destruction, and the <b class="c-protac">PROTAC</b> is free to go again.</p>
+      <p>At Aragen I ran the assays behind this kind of molecule for six targets, SMARCA2 among them. In Hradec Králové we applied the idea to PXR.</p>
+      <div class="controls"><button class="toggle" id="pull" aria-pressed="false">Pull it apart</button></div>
+    </div>
+    <figure><canvas id="v-protac" class="v3d" role="img" aria-label="Crystal structure of a PROTAC joining SMARCA2 to the VHL ligase"></canvas>
+      <figcaption>A published example: SMARCA2 joined to the VHL ligase (<a href="https://www.rcsb.org/structure/6HAY" target="_blank" rel="noopener">PDB 6HAY</a>). MI1013 recruits a different ligase, cereblon.</figcaption></figure>
+  </div>
+
+  <div class="split flip" id="degradation">
+    <div>
+      <h2>MI1013 removes PXR from liver cells</h2>
+      <p>MI1013 is our PROTAC for PXR. Cereblon tags the receptor and the cell’s own proteasome does the rest. In HepaRG liver cells it cleared up to 82% of the receptor, with half of that effect at 89 nM.</p>
+      <label for="dose">MI1013 concentration: <output id="dose-out" for="dose">89 nM</output></label>
+      <input id="dose" type="range" min="0" max="4" step="0.01" value="1.95">
+      <p class="count"><b id="left">59</b> of 100 receptors left</p>
+      <p><a href="https://doi.org/10.1021/acs.jmedchem.4c03134" target="_blank" rel="noopener">Read the paper in Journal of Medicinal Chemistry, 2025</a></p>
+    </div>
+    <figure><canvas id="dots" role="img" aria-label="One hundred PXR molecules that disappear as the degrader dose increases"></canvas>
+      <figcaption>Model curve drawn from the published DC₅₀ (89 nM) and D<sub>max</sub> (82%), assuming a Hill slope of 1. It is not raw data.</figcaption></figure>
+  </div>
+
+</section>
+</main>
+<nav class="next" aria-label="Next page"><a href="peptixr.html"><span>Next</span> PEPTIXR</a></nav>
+<footer>© 2026 Rajamanikkam Kamaraj</footer>
+<script src="assets/site.js?v=2" defer></script>
+<script src="assets/dose.js?v=2" defer></script>
+<script type="module" src="assets/protac.js?v=2"></script>
+</body>
+</html>

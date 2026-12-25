@@ -1,7 +1,7 @@
 // night panel beside Methods: firefly luciferase and fireflies.
 // To remove it: delete <figure class="night"> and this script's line in index.html.
 import * as THREE from 'three';
-import {calm,$,load,mat,viewer} from './viewer.js?v=1';
+import {calm,$,load,mat,viewer} from './viewer.js?v=2';
 const box=$('.night'), sky=$('#fireflies'), g=sky.getContext('2d'), rnd=i=>{const x=Math.sin(i*73.3+9.1)*43758.5;return x-Math.floor(x)}; let w,h,shine=.5,mouse=null;
 const lamp=new THREE.PointLight(0xd8ff5a,8,7,1.5);
 viewer($('#v-luc'),18.5,async v=>{const m=await load('luc');m.body.material=mat(0x9cc84a,{emissive:0x86b81e,emissiveIntensity:.2});m.lig.material=new THREE.MeshStandardMaterial({color:0xf4ff9a,emissive:0xe8ff4a,emissiveIntensity:1.6});
