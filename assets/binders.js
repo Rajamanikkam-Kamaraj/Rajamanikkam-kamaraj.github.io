@@ -3,7 +3,7 @@ import {calm,$,load,mat} from './viewer.js';
 // rows of mini-proteins on one canvas: each tile is a small viewport, so the page needs a single WebGL context
 const box=$('.binders'), canvas=box.querySelector('canvas'), spots=[...box.querySelectorAll('.spot')];
 const COL=[0xffb648,0x4fc9b0,0xff7a62,0x86a8dc,0xb58cf0,0x8fd16a,0xf07fb4,0x5cc4ee,0xcfe05a,0x6f8dff,0xff5d73,0xdcbf9c];
-const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.3; r.autoClear=false; r.setScissorTest(true);
+const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.3; r.autoClear=false; r.setClearColor(0,0); r.setScissorTest(true);
 const world=new THREE.Scene(), cam=new THREE.PerspectiveCamera(28,1,.1,60); world.add(new THREE.HemisphereLight(0xdcebff,0x12343a,1.7));
 for(const[c,i,x,y,z]of[[0xffffff,2.6,4,6,8],[0x4fd0c0,1.8,-6,-2,-5]]){const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);world.add(l)}
 const mouse={x:0,y:0,over:-1}, tiles=[]; let W=0,H=0,on=false,last=0,started=false;
