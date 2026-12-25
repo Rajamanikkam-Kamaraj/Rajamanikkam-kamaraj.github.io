@@ -23,7 +23,7 @@
 <header class="bar">
   <a class="brand" href="#top">Rajamanikkam Kamaraj</a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav id="nav"><a href="#about">About</a><a href="#research">Research</a><a href="peptixr.html">PEPTIXR</a><a href="#publications">Publications</a><a href="#press">Media &amp; Press</a><a href="#contact">Work with me</a></nav>
 </header>
 <main id="top">
 
@@ -31,14 +31,41 @@
   <div class="pin"><div class="stage"><canvas id="receptor" role="img" aria-label="Interactive 3D structure of the pregnane X receptor, cut open to show an antagonist glowing in its binding pocket"></canvas><div id="labels" aria-hidden="true"></div></div></div>
   <div class="step cover">
     <div class="copy">
-      <img class="face" src="assets/portrait.webp" width="104" height="104" alt="Rajamanikkam Kamaraj">
+      <img class="face" src="assets/portrait.webp" width="120" height="120" alt="Rajamanikkam Kamaraj">
       <h1>Rajamanikkam Kamaraj</h1>
       <p class="lead">I study how small molecules switch off a nuclear receptor, and how to make cells destroy it.</p>
       <p class="where">Molecular pharmacology, Charles University, Hradec Králové</p>
-      <p class="links"><a class="btn" href="#research">See the research</a><a class="btn quiet" href="#publications">Publications</a></p>
+      <p class="links"><a class="btn" href="#contact">Work with me</a><a class="btn quiet" href="#research">See the research</a></p>
     </div>
     <p class="hint">Drag to turn the receptor. Scroll to look inside.</p>
   </div>
+  <div class="over"><section id="about" class="wide">
+    <div class="me">
+      <img src="assets/portrait.webp" width="900" height="1125" alt="Portrait of Rajamanikkam Kamaraj">
+      <div>
+        <h2>About</h2>
+        <p>I am a doctoral researcher in pharmacology and toxicology at the Faculty of Pharmacy in Hradec Králové, supervised by Prof. Petr Pávek. I run the binding, reporter and degradation assays, and I use molecular dynamics to work out why the results look the way they do.</p>
+        <p>Before the PhD I worked in drug discovery in Hyderabad. At Aragen I screened more than 1,000 degraders against six targets.</p>
+        <h3>Methods</h3>
+        <p>MST, TR-FRET, fluorescence polarization, AlphaLISA, HiBiT/NanoLuc, mammalian two-hybrid, luciferase reporters, qPCR, western blotting, HepaRG models. GROMACS and Desmond, docking, AlphaFold 3, ChimeraX.</p>
+        <h3>Funding</h3>
+        <p>US $40,000 from GAUK, Charles University (2023–2026). US $6,600 from the 4EU+ student mini-grants (2022–2023). 3,050 GPU node-hours on LUMI through IT4Innovations (2026).</p>
+      </div>
+    </div>
+    <ol class="path">
+      <li><span>2015 to 2017</span><h3>Kalasalingam University</h3><p>M.Tech. in Biotechnology, India</p></li>
+      <li><span>Dec 2018 to Apr 2020</span><h3>Dr. Reddy’s Institute of Life Sciences</h3><p>Research Fellow, Hyderabad</p></li>
+      <li><span>Apr 2020 to Nov 2021</span><h3>Aragen Life Sciences</h3><p>Research Associate, Hyderabad</p></li>
+      <li><span>Dec 2021 to present</span><h3>Charles University</h3><p>PhD in Pharmacology and Toxicology, Czech Republic</p></li>
+      <li><span>Feb to Mar 2026</span><h3>University of Tübingen</h3><p>Visiting Research Fellow, Germany</p></li>
+    </ol>
+    <h2 class="sub" id="collaborators">Collaborators</h2>
+    <ul class="collab">
+      <li><h3>Thales Kronenberger</h3><p class="inst">University Hospital Tübingen, Germany</p><p>Molecular dynamics of PXR and RXRα. <a href="https://doi.org/10.1002/anie.8640903" target="_blank" rel="noopener">Angewandte Chemie, 2026</a> and <a href="https://doi.org/10.1021/acs.jmedchem.4c03134" target="_blank" rel="noopener">Journal of Medicinal Chemistry, 2025</a>.</p></li>
+      <li><h3>Johanna Weiss</h3><p class="inst">Heidelberg University Hospital, Germany</p><p>Drug transporters, and our 4EU+ mini-grant on PXR. <a href="https://doi.org/10.1007/s00204-023-03618-w" target="_blank" rel="noopener">Archives of Toxicology, 2024</a> and <a href="https://doi.org/10.1016/j.ejphar.2025.177869" target="_blank" rel="noopener">European Journal of Pharmacology, 2025</a>.</p></li>
+      <li><h3>Krishnan Anand</h3><p class="inst">University of the Free State, South Africa</p><p>PROTACs for immunotherapy. <a href="https://doi.org/10.1021/acs.bioconjchem.4c00253" target="_blank" rel="noopener">Bioconjugate Chemistry, 2024</a>.</p></li>
+    </ul>
+  </section></div>
   <div class="step"><div class="copy">
     <h2>A receptor that accepts almost anything</h2>
     <p>This is PXR, the pregnane X receptor. It senses drugs and environmental chemicals in the liver and switches on the genes that clear them, CYP3A4 among them.</p>
@@ -53,12 +80,19 @@
     <h2>Helix 12 and a partner</h2>
     <p>The <b class="c-helix">red helix, α12</b>, forms the surface where other proteins dock to turn genes on. PXR works in a pair with <b class="c-partner">RXRα</b>.</p>
     <p>Our simulations showed that two antagonists disturb this region in different ways. What that means for a cell comes next.</p>
-    <p class="source">Structure: PXR bound to the antagonist SJPYT-331, <a href="https://www.rcsb.org/structure/8SVT" target="_blank" rel="noopener">PDB 8SVT</a>. RXRα placed by superposition of <a href="https://www.rcsb.org/structure/4J5X" target="_blank" rel="noopener">4J5X</a>. Prepared in ChimeraX and Blender.</p>
+    <p class="source">Structure: PXR bound to the antagonist SJPYT-331, <a href="https://www.rcsb.org/structure/8SVT" target="_blank" rel="noopener">PDB 8SVT</a>. RXRα placed by superposition of <a href="https://www.rcsb.org/structure/4J5X" target="_blank" rel="noopener">4J5X</a>.</p>
   </div></div>
 </section>
 
 <section id="research" class="wide">
-  <div class="split">
+  <h2>Key findings of my PhD research</h2>
+  <ul class="finds">
+    <li><h3><a href="#mechanism">Affinity does not predict mechanism</a></h3><p>MI891 and SPA70 bind the same pocket of PXR with similar affinity, yet they leave the receptor in different inactive states. How tightly a compound binds did not tell us what it does.</p><p class="ref"><a href="https://doi.org/10.1002/anie.8640903" target="_blank" rel="noopener">Angewandte Chemie, 2026</a></p></li>
+    <li><h3><a href="#mechanism">MI891, a PXR antagonist that spares CAR</a></h3><p>It blocks rifampicin-activated PXR with an IC₅₀ of 378 nM and does not significantly activate the sister receptor CAR up to 10 µM. A follow-up study showed lower liver triglycerides in humanized mice.</p><p class="ref"><a href="https://doi.org/10.1021/acs.jmedchem.4c03134" target="_blank" rel="noopener">Journal of Medicinal Chemistry, 2025</a>; <a href="https://doi.org/10.1016/j.biopha.2026.119168" target="_blank" rel="noopener">Biomedicine &amp; Pharmacotherapy, 2026</a></p></li>
+    <li><h3><a href="#degradation">MI1013, a PROTAC that degrades PXR</a></h3><p>Built from SPA70 and a cereblon ligand. Losing the receptor changed liver genes in a pattern of its own, different from blocking it.</p><p class="ref"><a href="https://doi.org/10.1021/acs.jmedchem.4c03134" target="_blank" rel="noopener">Journal of Medicinal Chemistry, 2025</a></p></li>
+    <li><h3><a href="#allosteric">Two candidate allosteric sites, BF-3 and site III</a></h3><p>We placed BF-3 by comparing PXR with the androgen receptor and FXR, and site III by a computational search. Both are predictions that still need an experiment.</p><p class="ref"><a href="https://doi.org/10.3390/cells11192974" target="_blank" rel="noopener">Cells, 2022</a></p></li>
+  </ul>
+  <div class="split" id="mechanism">
     <div>
       <h2>Two antagonists, two ways to silence PXR</h2>
       <p>PXR inhibition was long described as an on/off switch. We compared SPA70 with our compound MI891 and found that each one stops the receptor by its own route. Pick a ligand, then add the partner protein.</p>
@@ -78,10 +112,34 @@
       <figcaption>Schematic of a liver cell. Each dot is a PXR molecule. Positions show the direction of the published result, not measured ratios.</figcaption></figure>
   </div>
 
+  <div class="split flip" id="allosteric">
+    <div>
+      <h2>Sites outside the pocket</h2>
+      <p>PXR’s main pocket is so large and adaptable that selective antagonists are hard to find. In <cite>Cells</cite> (2022) we mapped three other places where a small molecule could act.</p>
+      <div class="controls"><div class="seg sites" role="group" aria-label="Allosteric site"><button data-site="1" aria-pressed="true">AF-2</button><button data-site="2" aria-pressed="false">BF-3</button><button data-site="3" aria-pressed="false">Site III</button></div></div>
+      <p id="site-note" aria-live="polite"></p>
+      <p>I first worked on allosteric drugs at Dr. Reddy’s Institute, on positive modulators of the serotonin receptor 5-HT2C.</p>
+      <p><a href="https://doi.org/10.3390/cells11192974" target="_blank" rel="noopener">Read the paper in Cells, 2022 (open access)</a></p>
+    </div>
+    <figure><canvas id="v-sites" class="v3d" role="img" aria-label="PXR surface with three allosteric sites in blue, orange and red"></canvas>
+      <figcaption>PXR surface (<a href="https://www.rcsb.org/structure/8SVT" target="_blank" rel="noopener">PDB 8SVT</a>) coloured with the residues listed in the paper. BF‑3 and site III are predicted sites.</figcaption></figure>
+  </div>
+
+  <div class="split" id="protac">
+    <div>
+      <h2>PROTACs bring two proteins together</h2>
+      <p>A PROTAC has two ends. One holds the <b class="c-target">target</b>, the other holds an <b class="c-ligase">E3 ligase</b>. Held side by side, the ligase tags the target for destruction, and the <b class="c-protac">PROTAC</b> is free to go again.</p>
+      <p>At Aragen I ran the assays behind this kind of molecule for six targets, SMARCA2 among them. In Hradec Králové we applied the idea to PXR.</p>
+      <div class="controls"><button class="toggle" id="pull" aria-pressed="false">Pull it apart</button></div>
+    </div>
+    <figure><canvas id="v-protac" class="v3d" role="img" aria-label="Crystal structure of a PROTAC joining SMARCA2 to the VHL ligase"></canvas>
+      <figcaption>A published example: SMARCA2 joined to the VHL ligase (<a href="https://www.rcsb.org/structure/6HAY" target="_blank" rel="noopener">PDB 6HAY</a>). MI1013 recruits a different ligase, cereblon.</figcaption></figure>
+  </div>
+
   <div class="split flip" id="degradation">
     <div>
-      <h2>Or remove the receptor altogether</h2>
-      <p>MI1013 is a PROTAC: one end binds PXR, the other recruits the E3 ligase cereblon, and the cell’s own proteasome does the rest. In HepaRG liver cells it cleared up to 82% of the receptor, with half of that effect at 89 nM.</p>
+      <h2>MI1013 removes PXR from liver cells</h2>
+      <p>MI1013 is our PROTAC for PXR. Cereblon tags the receptor and the cell’s own proteasome does the rest. In HepaRG liver cells it cleared up to 82% of the receptor, with half of that effect at 89 nM.</p>
       <label for="dose">MI1013 concentration: <output id="dose-out" for="dose">89 nM</output></label>
       <input id="dose" type="range" min="0" max="4" step="0.01" value="1.95">
       <p class="count"><b id="left">59</b> of 100 receptors left</p>
@@ -89,6 +147,40 @@
     </div>
     <figure><canvas id="dots" role="img" aria-label="One hundred PXR molecules that disappear as the degrader dose increases"></canvas>
       <figcaption>Model curve drawn from the published DC₅₀ (89 nM) and D<sub>max</sub> (82%), assuming a Hill slope of 1. It is not raw data.</figcaption></figure>
+  </div>
+
+  <div class="split" id="peptixr">
+    <div>
+      <h2>PEPTIXR: peptides designed for PXR</h2>
+      <p>Coactivators switch PXR on by laying a short helix into a groove on its surface. I lead a project that uses generative AI and a supercomputer to design peptides for that groove.</p>
+      <p><a class="btn" href="peptixr.html">Open the PEPTIXR page</a></p>
+    </div>
+    <figure><canvas id="v-pep" class="v3d" role="img" aria-label="Rotating model of PXR with a coactivator helix in its surface groove"></canvas>
+      <figcaption>PXR with the natural SRC-1 helix (<a href="https://www.rcsb.org/structure/1NRL" target="_blank" rel="noopener">PDB 1NRL</a>). This is the contact a designed peptide has to replace.</figcaption></figure>
+  </div>
+
+  <div id="targets">
+    <h2>Twelve targets I have worked on</h2>
+    <p>Nuclear receptors, a serotonin receptor, and the proteins I screened degraders against. Choose one and turn it around.</p>
+    <div class="gallery">
+      <figure><canvas id="v-target" class="v3d" role="img" aria-label="3D structure of the selected target"></canvas>
+        <figcaption aria-live="polite"><strong id="t-name"></strong> <span id="t-class"></span><p id="t-note"></p><a id="t-pdb" target="_blank" rel="noopener"></a></figcaption></figure>
+      <div class="chips" role="group" aria-label="Targets">
+        <button data-t="pxr" data-full="Pregnane X receptor" data-class="Nuclear receptor" data-pdb="8SVT" data-note="My main target: the antagonist MI891, the degrader MI1013 and the allosteric sites above." aria-pressed="true"><img src="assets/targets/pxr.webp" width="100" height="100" alt="" loading="lazy">PXR</button>
+        <button data-t="car" data-full="Constitutive androstane receptor" data-class="Nuclear receptor" data-pdb="1XVP" data-note="MI-883 activates CAR while it blocks PXR (Nature Communications, 2025). I also worked on quinazoline ligands of CAR (2023)." aria-pressed="false"><img src="assets/targets/car.webp" width="100" height="100" alt="" loading="lazy">CAR</button>
+        <button data-t="fxr" data-full="Farnesoid X receptor" data-class="Nuclear receptor" data-pdb="1OSH" data-note="Part of a multitarget series with PPARα and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/fxr.webp" width="100" height="100" alt="" loading="lazy">FXR</button>
+        <button data-t="lxr" data-full="Liver X receptor alpha" data-class="Nuclear receptor" data-pdb="3IPQ" data-note="Part of a multitarget series with PPARα and FXR (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/lxr.webp" width="100" height="100" alt="" loading="lazy">LXRα</button>
+        <button data-t="ppar" data-full="Peroxisome proliferator-activated receptor alpha" data-class="Nuclear receptor" data-pdb="2P54" data-note="Part of a multitarget series with FXR and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/ppar.webp" width="100" height="100" alt="" loading="lazy">PPARα</button>
+        <button data-t="ht2c" data-full="Serotonin receptor 2C" data-class="G protein-coupled receptor" data-pdb="6BQG" data-note="Positive allosteric modulators for an anti-obesity project, and indole agonists (Bioorganic Chemistry, 2021)." aria-pressed="false"><img src="assets/targets/ht2c.webp" width="100" height="100" alt="" loading="lazy">5-HT2C</button>
+        <button data-t="wdr5" data-full="WD repeat-containing protein 5" data-class="Scaffold protein" data-pdb="4QL1" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/wdr5.webp" width="100" height="100" alt="" loading="lazy">WDR5</button>
+        <button data-t="jak2" data-full="Janus kinase 2" data-class="Tyrosine kinase" data-pdb="6VGL" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/jak2.webp" width="100" height="100" alt="" loading="lazy">JAK2</button>
+        <button data-t="irak4" data-full="Interleukin-1 receptor-associated kinase 4" data-class="Serine/threonine kinase" data-pdb="2NRU" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/irak4.webp" width="100" height="100" alt="" loading="lazy">IRAK4</button>
+        <button data-t="smarca2" data-full="Chromatin remodelling ATPase" data-class="Bromodomain shown" data-pdb="6HAZ" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/smarca2.webp" width="100" height="100" alt="" loading="lazy">SMARCA2</button>
+        <button data-t="cbp" data-full="CREB-binding protein" data-class="Bromodomain shown" data-pdb="4NYX" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/cbp.webp" width="100" height="100" alt="" loading="lazy">CBP/p300</button>
+        <button data-t="btk" data-full="Bruton’s tyrosine kinase" data-class="Tyrosine kinase" data-pdb="3GEN" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/btk.webp" width="100" height="100" alt="" loading="lazy">BTK</button>
+      </div>
+    </div>
+    <p class="source">Bound ligands are the ones in the public crystal structures, not my compounds.</p>
   </div>
 </section>
 
@@ -129,38 +221,25 @@
   <p class="source">* Equal contribution. Also on <a href="https://scholar.google.com/citations?user=qZ5db8kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </section>
 
-<section id="news" class="wide">
-  <h2>News</h2>
+<section id="press" class="wide">
+  <h2>Media &amp; Press</h2>
   <ul class="news">
-    <li><time datetime="2026-11-12">12 November 2026</time><div><h3><a href="https://www.faf.cuni.cz/verejnost/zpravy/2026/rajamanikkam-kamaraj-popsal-novy-mechanismus-modulace-receptoru-pxr/" target="_blank" rel="noopener">Faculty of Pharmacy reports the new PXR mechanism</a></h3><p>The faculty covers our <cite>Angewandte Chemie</cite> study: MI891 keeps the PXR complex inactive in the cytoplasm and stops it from moving into the nucleus. The work came from Prof. Petr Pávek’s group with Prof. Thales Kronenberger’s group in Tübingen, supported by the NETPHARM project. In Czech.</p></div></li>
-    <li><time datetime="2026-11">November 2026</time><div><h3>Award of the Vice-Rector for Research and Creative Activities</h3><p>Charles University.</p></div></li>
-    <li><time datetime="2026-02">February to March 2026</time><div><h3>Visiting research fellow in Tübingen</h3><p>Molecular dynamics of PXR/RXRα with Thales Kronenberger, University of Tübingen.</p></div></li>
+    <li><time datetime="2026-11-17">17 November 2026</time><div><h3><a href="https://cuni.cz/aktuality?news=30985" target="_blank" rel="noopener">Charles University: Vice-Rector’s prize for my PXR project</a></h3><p>Vice-Rector Petra Lišková presented the Charles University Grant Agency prize in the Karolinum. It recognises the project on new chemical modalities to antagonise PXR, which gave new screening methods, compounds with different mechanisms and a molecule that degrades the receptor in cells. In Czech.</p></div></li>
+    <li><time datetime="2026-11-12">12 November 2026</time><div><h3><a href="https://www.faf.cuni.cz/verejnost/zpravy/2026/rajamanikkam-kamaraj-popsal-novy-mechanismus-modulace-receptoru-pxr/" target="_blank" rel="noopener">Faculty of Pharmacy: a new mechanism of PXR modulation</a></h3><p>On our <cite>Angewandte Chemie</cite> study with Prof. Thales Kronenberger’s group in Tübingen: MI891 keeps the PXR complex inactive in the cytoplasm and stops it from moving into the nucleus. Supported by the NETPHARM project. In Czech.</p></div></li>
+    <li><time datetime="2022-06-22">22 June 2022</time><div><h3><a href="https://www.faf.cuni.cz/en/public/news/2022/4eu-student-mini-grants/" target="_blank" rel="noopener">Faculty of Pharmacy: 4EU+ student mini-grant</a></h3><p>Funding to look for binding sites outside the ligand-binding pocket of PXR, with a view to preventing colon cancer. Prepared with Prof. Petr Pávek and Prof. Johanna Weiss, Heidelberg University. In English.</p></div></li>
   </ul>
 </section>
 
-<section id="about" class="wide">
-  <div class="split top">
-    <div>
-      <h2>About</h2>
-      <p>I am a doctoral researcher in pharmacology and toxicology at the Faculty of Pharmacy in Hradec Králové, supervised by Prof. Petr Pávek. I run the binding, reporter and degradation assays, and I use molecular dynamics to work out why the results look the way they do.</p>
-      <p>Before the PhD I worked in drug discovery in Hyderabad. At Aragen I screened more than 1,000 degraders against six targets: WDR5, JAK2, IRAK4, SMARCA2, CBP/p300 and BTK.</p>
-      <h3>Methods</h3>
-      <p>MST, TR-FRET, fluorescence polarization, AlphaLISA, HiBiT/NanoLuc, mammalian two-hybrid, luciferase reporters, qPCR, western blotting, HepaRG models. GROMACS and Desmond, docking, AlphaFold 3, ChimeraX.</p>
-      <h3>Funding</h3>
-      <p>GAUK, Charles University (CZK 900,000, 2023–2026). 4EU+ student mini-grant (CZK 149,535, 2022–2023). 3,050 GPU node-hours on LUMI through IT4Innovations (2026).</p>
-    </div>
-    <ol class="path">
-      <li><span>Dec 2021 to present</span><h3>Charles University, Czech Republic</h3><p>PhD in Pharmacology and Toxicology</p></li>
-      <li><span>Apr 2020 to Nov 2021</span><h3>Aragen Life Sciences, Hyderabad</h3><p>Research Associate, PROTAC screening</p></li>
-      <li><span>Dec 2018 to Apr 2020</span><h3>Dr. Reddy’s Institute of Life Sciences, Hyderabad</h3><p>Research Fellow, 5-HT2C allosteric modulators</p></li>
-      <li><span>2015 to 2017</span><h3>Kalasalingam University, India</h3><p>M.Tech. in Biotechnology</p></li>
-    </ol>
-  </div>
-</section>
-
 <section id="contact" class="wide contact">
-  <h2>Write to me</h2>
-  <p>About PXR, degraders, a collaboration or a position.</p>
+  <h2>Work with me</h2>
+  <p class="lead">I am open to paid projects, funded collaborations and my next research position, in academia or industry.</p>
+  <ul class="finds">
+    <li><h3>Check a compound for PXR activity</h3><p>Reporter, TR-FRET and CYP3A4 readouts show whether your molecule turns PXR on, an early warning of drug interactions.</p></li>
+    <li><h3>Explain how a ligand works</h3><p>Coregulator recruitment, mutagenesis, receptor location and receptor levels, set against MI891, SPA70 and MI1013 as references.</p></li>
+    <li><h3>Test a degrader</h3><p>Binding, HiBiT and western blot assays, DC₅₀ and D<sub>max</sub>, with proteasome and ligase controls.</p></li>
+    <li><h3>Model the complex</h3><p>Docking, PROTAC ternary complexes and long molecular dynamics runs, compared with the wet-lab result.</p></li>
+  </ul>
+  <p class="links"><a class="btn" href="mailto:rajamanikkamk6@gmail.com?subject=Project%20proposal">Propose a project</a><a class="btn quiet" href="mailto:rajamanikkamk6@gmail.com?subject=Research%20position">Discuss a position</a></p>
   <p class="mail"><a href="mailto:rajamanikkamk6@gmail.com">rajamanikkamk6@gmail.com</a></p>
   <p class="social"><a href="https://www.linkedin.com/in/rajamanikkam-kamaraj-3b638357/" target="_blank" rel="noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=qZ5db8kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0001-7115-0178" target="_blank" rel="noopener">ORCID</a><a href="https://github.com/Rajamanikkam-Kamaraj" target="_blank" rel="noopener">GitHub</a><a href="https://twitter.com/RajamanikkamK1" target="_blank" rel="noopener">X</a></p>
 </section>
@@ -168,5 +247,7 @@
 <footer>© 2026 Rajamanikkam Kamaraj</footer>
 <script src="assets/site.js" defer></script>
 <script type="module" src="assets/receptor.js"></script>
+<script type="module" src="assets/viewers.js"></script>
+<script type="module" src="assets/peptixr.js"></script>
 </body>
 </html>

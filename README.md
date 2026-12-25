@@ -1,5 +1,5 @@
 # Rajamanikkam Kamaraj: portfolio
 
-Static page, no build step. `assets/receptor.js` draws the 3D receptor with three.js; `assets/site.js` runs the figures and the publication list, which also reads new papers from ORCID. Preview through a local server (`python -m http.server`), because browsers block modules opened from disk.
+Static pages, no build step. `assets/receptor.js` draws the 3D receptor with three.js; `assets/viewers.js` and `assets/peptixr.js` the other 3D figures, through the helper in `assets/viewer.js`; `assets/site.js` runs the figures and the publication list, which also reads new papers from ORCID. Preview through a local server (`python -m http.server`), because browsers block modules opened from disk.
 
-Structures: PDB 8SVT and 4J5X, prepared in ChimeraX and Blender.
+Structures come from the Protein Data Bank; the entries are named on the page.

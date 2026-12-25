@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEPTIXR · Rajamanikkam Kamaraj</title>
+<meta name="description" content="PEPTIXR: designing peptides that block the coactivator groove of the nuclear receptor PXR, with generative AI and molecular dynamics.">
+<meta name="theme-color" content="#07161b">
+<meta property="og:title" content="PEPTIXR · peptides designed for PXR">
+<meta property="og:description" content="Designing peptides for the coactivator groove of PXR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajamanikkam-kamaraj.github.io/peptixr.html">
+<meta property="og:image" content="https://rajamanikkam-kamaraj.github.io/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="bar solid plain"><a class="brand" href="index.html">Rajamanikkam Kamaraj</a><div><a href="index.html#research">Research</a><a href="index.html#contact">Work with me</a></div></header>
+<main class="wide lab">
+  <div class="split">
+    <div>
+      <h1>PEPTIXR</h1>
+      <p class="lead">Can a designed peptide take the seat that switches PXR on?</p>
+      <p>When a drug activates PXR, a coactivator such as SRC-1 lays a <b class="c-protac">short helix</b> into a groove called AF-2. Three <b class="c-helix">leucines</b> hold it there. A peptide that fits the groove better could keep the coactivator out.</p>
+      <div class="controls"><button class="toggle" id="lift" aria-pressed="false">Lift the helix out</button></div>
+      <p class="status">In progress. The designs exist on the computer only and have not been tested in the lab.</p>
+    </div>
+    <figure><canvas id="v-pep" class="v3d" role="img" aria-label="Rotating model of PXR with a coactivator helix in its surface groove"></canvas>
+      <figcaption>The natural contact that the designs compete with: PXR and an SRC-1 peptide, <a href="https://www.rcsb.org/structure/1NRL" target="_blank" rel="noopener">PDB 1NRL</a>. Drag to turn it.</figcaption></figure>
+  </div>
+  <section aria-labelledby="how" style="margin-top:clamp(70px,9vw,130px)">
+    <h2 id="how">From an empty groove to a candidate</h2>
+    <ol class="steps">
+      <li><h3>Shape</h3><p>A generative model proposes peptide backbones that fill AF-2.</p></li>
+      <li><h3>Sequence</h3><p>A second model chooses amino acids that should fold into each shape.</p></li>
+      <li><h3>Score</h3><p>The complex is predicted again from the sequence, then rescored with Rosetta and FoldX.</p></li>
+      <li><h3>Selectivity</h3><p>Many nuclear receptors read the same leucine motif, so each candidate is also tried on PXR’s relatives.</p></li>
+      <li><h3>Motion</h3><p>Repeated molecular dynamics runs in GROMACS show whether the peptide stays in place.</p></li>
+    </ol>
+    <p>I lead the project. It runs on LUMI, with 3,050 GPU node-hours awarded through IT4Innovations in 2026.</p>
+  </section>
+  <section class="contact" aria-labelledby="partner" style="margin-top:clamp(70px,9vw,130px)">
+    <h2 id="partner">Looking for a partner</h2>
+    <p>The next step is experimental: peptide synthesis, binding to PXR, and entry into cells. If your group or company can make or fund that part, write to me.</p>
+    <p class="links"><a class="btn" href="mailto:rajamanikkamk6@gmail.com?subject=PEPTIXR%20collaboration">Write about PEPTIXR</a><a class="btn quiet" href="index.html#research">Back to my research</a></p>
+  </section>
+</main>
+<footer>© 2026 Rajamanikkam Kamaraj</footer>
+<script type="module" src="assets/peptixr.js"></script>
+</body>
+</html>
