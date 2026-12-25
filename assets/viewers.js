@@ -2,26 +2,30 @@ import * as THREE from 'three';
 import {calm,$,load,mat,amber,viewer,ease} from './viewer.js';
 const $$=s=>[...document.querySelectorAll(s)], press=(all,on)=>all.forEach(b=>b.setAttribute('aria-pressed',b===on));
 
-// allosteric sites. Vertex colour: r = ambient occlusion, g = site number / 4. Residues: Kamaraj et al., Cells 2022, 11, 2974
+// allosteric sites: ribbon in a see-through surface, both cut into site 0 (rest) to 3. Residues: Kamaraj et al., Cells 2022, 11, 2974
 const SITE={1:{c:0x5b9dff,dir:[-1.06,1.25,.92],note:'AF-2 is where coactivators and corepressors dock. A molecule bound here could keep them out. Fifteen residues form the site, and Lys277 probably acts as a charge clamp.'},
   2:{c:0xff9a3d,dir:[-1.54,1.57,-1.14],note:'BF-3 was first described in the androgen receptor. We aligned the sequences and located the fourteen matching residues in PXR.'},
   3:{c:0xff6b6b,dir:[1.56,.22,.98],note:'Site III is a pocket we predicted by computation. It lies on helix 3 and the β1 and β1′ strands, which only PXR has.'}};
-let site=1, skin=null, base=null;
-function paint(){ if(!skin)return; const a=skin.geometry.attributes.color,bone=new THREE.Color(0xb9c9cc),c=new THREE.Color();
-  for(let i=0;i<a.count;i++){const s=base[i*2+1],ao=base[i*2];c.copy(bone);if(s)c.lerp(new THREE.Color(SITE[s].c),s===site?1:.35);a.setXYZ(i,c.r*ao,c.g*ao,c.b*ao)} a.needsUpdate=true}
+let site=1, sm=null;
+const glass=(c,o)=>mat(c,{transparent:true,opacity:o,depthWrite:false}), glowing=(c,i=0)=>mat(c,{emissive:c,emissiveIntensity:i});
 const aim=s=>{const[x,y,z]=SITE[s].dir;return[-Math.atan2(x,z),Math.atan2(y,Math.hypot(x,z))*.8]};
-const sv=viewer($('#v-sites'),15,async v=>{const m=await load('sites'),old=m.body.geometry.attributes.color;base=new Float32Array(old.count*2);
-  for(let i=0;i<old.count;i++){base[i*2]=old.getX(i);base[i*2+1]=Math.round(old.getY(i)*4)}
-  m.body.geometry.setAttribute('color',new THREE.BufferAttribute(new Float32Array(old.count*3),3));m.body.material=mat(0xffffff);skin=m.body;v.g.add(skin);paint()},
-  (v,dt,t,held)=>{if(held||v.touched)return;let[y,p]=aim(site);if(!calm)y+=Math.sin(t*.5)*.3;const k=ease(dt,3);v.yaw+=Math.atan2(Math.sin(y-v.yaw),Math.cos(y-v.yaw))*k;v.pitch+=(p-v.pitch)*k});
+const sv=viewer($('#v-sites'),13.2,async v=>{const m=await load('sites');
+  m.body0.material=glass(0x7199dc,.1); m.ribbon0.material=glowing(0x86a8dc,.14); m.lig.material=mat(0xffffff);
+  for(const s of[1,2,3]){m['body'+s].material=glass(SITE[s].c,.1);m['ribbon'+s].material=glowing(SITE[s].c);m['st'+s].material=new THREE.MeshStandardMaterial({color:SITE[s].c,emissive:SITE[s].c,emissiveIntensity:.22,roughness:.4,transparent:true,opacity:0})}
+  v.g.add(...Object.values(m)); sm=m},
+  (v,dt,t,held)=>{
+    if(sm){const k=ease(dt,4),beat=calm?1:1+.25*Math.sin(t*2.4); // the chosen site lights up, the others fade to a tint
+      for(const s of[1,2,3]){const on=s===site,b=sm['body'+s].material,r=sm['ribbon'+s].material,q=sm['st'+s];
+        b.opacity+=((on?.34:.1)-b.opacity)*k; b.emissive.set(SITE[s].c); b.emissiveIntensity+=((on?.12*beat:0)-b.emissiveIntensity)*k; r.emissiveIntensity+=((on?.38*beat:0)-r.emissiveIntensity)*k; q.material.opacity+=((on?1:0)-q.material.opacity)*k; q.visible=q.material.opacity>.02}}
+    if(held||v.touched)return;let[y,p]=aim(site);if(!calm)y+=Math.sin(t*.5)*.3;const k=ease(dt,3);v.yaw+=Math.atan2(Math.sin(y-v.yaw),Math.cos(y-v.yaw))*k;v.pitch+=(p-v.pitch)*k});
 [sv.yaw,sv.pitch]=aim(1);
 const sb=$$('[data-site]'), showSite=()=>$('#site-note').textContent=SITE[site].note;
-sb.forEach(b=>b.onclick=()=>{site=+b.dataset.site;sv.touched=false;press(sb,b);paint();showSite()}); showSite();
+sb.forEach(b=>b.onclick=()=>{site=+b.dataset.site;sv.touched=false;press(sb,b);showSite()}); showSite();
 
 // PROTAC complex: target up, ligase down, PROTAC stays
 let apart=0; const pull=$('#pull'); let pm=null;
-viewer($('#v-protac'),25,async v=>{const m=await load('protac');m.target.material=mat(0x6f8dff);m.ligase.material=mat(0x4fc9b0);m.elongin.material=mat(0x6d8890);m.lig.material=amber();v.g.add(...Object.values(m));pm=m;v.s=0},
-  (v,dt,t,held)=>{if(!held&&!calm)v.yaw+=dt*.25;if(!pm)return;v.s+=(apart-v.s)*ease(dt,3);v.cam.position.z=25+v.s*6;pm.target.position.y=v.s*1.5;pm.ligase.position.y=pm.elongin.position.y=-v.s*1.5});
+viewer($('#v-protac'),25,async v=>{const m=await load('protac');for(const[n,c]of[['target',0x6f8dff],['ligase',0x4fc9b0],['elongin',0x8fa6ad]]){m[n].material=glass(c,.22);m[n+'R'].material=glowing(c,.32)}m.lig.material=amber();v.g.add(...Object.values(m));pm=m;v.s=0},
+  (v,dt,t,held)=>{if(!held&&!calm)v.yaw+=dt*.25;if(!pm)return;if(!calm)pm.lig.material.emissiveIntensity=.75+.3*Math.sin(t*2.4);v.s+=(apart-v.s)*ease(dt,3);v.cam.position.z=25+v.s*6;pm.target.position.y=pm.targetR.position.y=v.s*1.5;for(const n of['ligase','ligaseR','elongin','elonginR'])pm[n].position.y=-v.s*1.5});
 pull.onclick=()=>{apart=1-apart;pull.setAttribute('aria-pressed',!!apart);pull.textContent=apart?'Put it together':'Pull it apart'};
 
 // twelve targets, each model fetched when first chosen

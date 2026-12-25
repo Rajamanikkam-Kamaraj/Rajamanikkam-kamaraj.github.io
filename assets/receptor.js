@@ -37,6 +37,11 @@ canvas.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY];canvas.setP
 canvas.addEventListener('pointermove',e=>{if(!held)return;drag.yaw+=(e.clientX-held[0])*.008;drag.pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+(e.clientY-held[1])*.006));held=[e.clientX,e.clientY]});
 for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,()=>held=null);
 
+// the scene leans towards the mouse; touch and reduced motion keep it still
+const mouse={x:0,y:0,on:false}, look={x:0,y:0}, cover=act.querySelector('.cover .copy');
+if(!calm){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1;mouse.on=true},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=0;mouse.on=false})}
+
 let W=0,H=0;
 function size(){W=stage.clientWidth;H=stage.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(W,H,false);cam.aspect=W/H;
   const wide=W>820; wide?cam.setViewOffset(W,H,-W*.2,0,W,H):cam.setViewOffset(W,H,0,H*.2,W,H); cam.updateProjectionMatrix()}
@@ -50,13 +55,18 @@ function frame(t){
   for(const p in v)now[p]+=(v[p]-now[p])*k;
   if(!held){if(!calm&&v.spin)spin+=dt*.16;else spin-=spin*k; if(step>1){drag.yaw-=drag.yaw*k*.15;drag.pitch-=drag.pitch*k*.15}}
   spin=Math.atan2(Math.sin(spin),Math.cos(spin));
-  const narrow=W<=820?1.5:1;
-  cam.position.set(0,0,now.dist*narrow); mol.rotation.set(now.pitch+drag.pitch,now.yaw+spin+drag.yaw,0,'XYZ');
-  const focus=step===2||now.res>.02?now.res:0, l=LIG.clone().applyEuler(mol.rotation); mol.position.set(now.x-l.x*focus,now.y-l.y*focus,0); mol.updateMatrixWorld();
+  const narrow=W<=820?1.5:1, m=calm?1:1-Math.exp(-dt*4), lean=step?.35:1;
+  look.x+=(mouse.x*lean-look.x)*m; look.y+=(mouse.y*lean-look.y)*m;
+  cam.position.set(0,0,now.dist*narrow); mol.rotation.set(now.pitch+drag.pitch+look.y*.3,now.yaw+spin+drag.yaw+look.x*.5,0,'XYZ');
+  const focus=step===2||now.res>.02?now.res:0, l=LIG.clone().applyEuler(mol.rotation); mol.position.set(now.x-l.x*focus+look.x*.35,now.y-l.y*focus-look.y*.25,0); mol.updateMatrixWorld();
   const lw=LIG.clone().applyMatrix4(mol.matrixWorld); plane.setFromNormalAndCoplanarPoint(V(0,0,-1),V(0,0,lw.z+now.cut));
   fade('surf',now.surf); inside.opacity=now.surf; parts.inside.visible=now.surf>.6; fade('ribbon',now.ribbon); fade('h12',now.ribbon); fade('rxr',now.rxr); fade('res',now.res);
   const pulse=calm?1:1+.12*Math.sin(t*.0016); halo.material.opacity=.42*pulse; lamp.intensity=6*pulse;
-  drift.forEach(s=>{const[x,y,z,f]=s.userData,a=calm?0:t*.00012;s.position.set(x+Math.sin(a*2+f)*1.1,y+Math.cos(a*1.6+f*2)*.9,z)});
+  cam.updateMatrixWorld(); const ray=V(mouse.x,-mouse.y,.5).unproject(cam).sub(cam.position);
+  drift.forEach(s=>{const[x,y,z,f]=s.userData,a=calm?0:t*.00012,o=s.away??={x:0,y:0},near=(z+7)*.13; // nearer dots travel further
+    const px=x+Math.sin(a*2+f)*1.1+look.x*near,py=y+Math.cos(a*1.6+f*2)*.9-look.y*near,q=(z-cam.position.z)/ray.z,dx=px-ray.x*q,dy=py-ray.y*q,d=Math.hypot(dx,dy)||1,push=mouse.on&&d<2.2?(2.2-d)*.7/d:0;
+    o.x+=(dx*push-o.x)*m;o.y+=(dy*push-o.y)*m;s.position.set(px+o.x,py+o.y,z)});
+  if(!step)cover.style.translate=`${(-look.x*14).toFixed(1)}px ${(-look.y*9).toFixed(1)}px`;
   renderer.render(world,cam);
   tags.forEach(({el,p,s})=>{const q=p.clone().applyMatrix4(mol.matrixWorld).project(cam);el.style.opacity=s===step&&Math.abs(now.dist-v.dist)<1.2?1:0;el.style.transform=`translate(${((q.x+1)/2*W+12).toFixed(1)}px,${((1-q.y)/2*H-12).toFixed(1)}px)`});
 }
