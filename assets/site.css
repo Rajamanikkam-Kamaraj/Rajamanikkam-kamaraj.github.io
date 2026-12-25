@@ -116,7 +116,7 @@ input::placeholder{color:var(--muted)}
 .steps li:before{content:counter(s);font:600 26px/1 var(--slab);color:var(--receptor)}.steps p{margin:0}
 .c-target{color:#8fa6ff}.c-ligase{color:#4fc9b0}.c-protac{color:var(--ligand)}
 .sites button[aria-pressed=true]{color:#0b1518}
-.sites [data-site="1"][aria-pressed=true]{background:#5b9dff;border-color:#5b9dff}.sites [data-site="2"][aria-pressed=true]{background:#ff9a3d;border-color:#ff9a3d}.sites [data-site="3"][aria-pressed=true]{background:#ff6b6b;border-color:#ff6b6b}
+.sites [data-site="1"][aria-pressed=true]{background:#4cc3ff;border-color:#4cc3ff}.sites [data-site="2"][aria-pressed=true]{background:#ffb43d;border-color:#ffb43d}.sites [data-site="3"][aria-pressed=true]{background:#ff6fb1;border-color:#ff6fb1}
 #site-note{min-height:4.8em}
 #targets{margin-top:clamp(90px,11vw,170px)}
 .gallery{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:start}
