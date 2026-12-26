@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2386a8dc'/%3E%3Ccircle cx='19' cy='14' r='6' fill='%23ffb648'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="inner family">
@@ -40,11 +40,11 @@
 <section class="wide" id="projects">
   <h2>Open a project</h2>
   <ul class="cards">
-    <li><a href="pxr.html"><img src="assets/cards/pxr.webp?v=3" width="800" height="421" alt="" loading="lazy"><h3>PXR</h3><p>The receptor, how ligands steer it, and what blocking it does to a fatty liver</p></a></li>
-    <li><a href="allosteric.html"><img src="assets/cards/allosteric.webp?v=3" width="800" height="421" alt="" loading="lazy"><h3>Allosteric sites</h3><p>Sites outside the pocket, and the serotonin receptor 5-HT2C</p></a></li>
-    <li><a href="protacs.html"><img src="assets/cards/protacs.webp?v=3" width="800" height="421" alt="" loading="lazy"><h3>PROTACs</h3><p>Two-ended molecules that remove a protein instead of blocking it</p></a></li>
-    <li><a href="peptixr.html"><img src="assets/cards/peptixr.webp?v=3" width="800" height="421" alt="" loading="lazy"><h3>PEPTIXR</h3><p>Mini-protein binders designed with generative AI</p></a></li>
-    <li><a href="regeneration.html"><img src="assets/cards/regeneration.webp?v=3" width="800" height="421" alt="" loading="lazy"><h3>Regeneration</h3><p>Regrowing limbs, and my earthworm study</p></a></li>
+    <li><a href="pxr.html"><img src="assets/cards/pxr.webp?v=4" width="800" height="421" alt="" loading="lazy"><h3>PXR</h3><p>The receptor, how ligands steer it, and what blocking it does to a fatty liver</p></a></li>
+    <li><a href="allosteric.html"><img src="assets/cards/allosteric.webp?v=4" width="800" height="421" alt="" loading="lazy"><h3>Allosteric sites</h3><p>Sites outside the pocket, and the serotonin receptor 5-HT2C</p></a></li>
+    <li><a href="protacs.html"><img src="assets/cards/protacs.webp?v=4" width="800" height="421" alt="" loading="lazy"><h3>PROTACs</h3><p>Two-ended molecules that remove a protein instead of blocking it</p></a></li>
+    <li><a href="peptixr.html"><img src="assets/cards/peptixr.webp?v=4" width="800" height="421" alt="" loading="lazy"><h3>PEPTIXR</h3><p>Mini-protein binders designed with generative AI</p></a></li>
+    <li><a href="regeneration.html"><img src="assets/cards/regeneration.webp?v=4" width="800" height="421" alt="" loading="lazy"><h3>Regeneration</h3><p>Regrowing limbs, and my earthworm study</p></a></li>
   </ul>
 </section>
 
@@ -56,20 +56,18 @@
       <figure><canvas id="v-target" class="v3d" role="img" aria-label="3D structure of the selected target"></canvas>
         <figcaption aria-live="polite"><strong id="t-name"></strong> <span id="t-class"></span><p id="t-note"></p><a id="t-pdb" target="_blank" rel="noopener"></a></figcaption></figure>
       <div class="chips" role="group" aria-label="Targets">
-        <button data-t="pxr" data-full="Pregnane X receptor" data-class="Nuclear receptor" data-pdb="1NRL" data-note="My main target: the antagonist MI891, the degrader MI1013 and two predicted allosteric sites." aria-pressed="true"><img src="assets/targets/pxr.webp?v=3" width="100" height="100" alt="" loading="lazy">PXR</button>
-        <button data-t="ht2c" data-full="Serotonin receptor 2C" data-class="G protein-coupled receptor" data-pdb="6BQG" data-note="Positive allosteric modulators for an anti-obesity project, and indole agonists (Bioorganic Chemistry, 2021)." aria-pressed="false"><img src="assets/targets/ht2c.webp?v=3" width="100" height="100" alt="" loading="lazy">5-HT2C</button>
-        <div class="more">
-        <button data-t="car" data-full="Constitutive androstane receptor" data-class="Nuclear receptor" data-pdb="1XVP" data-note="MI-883 activates CAR while it blocks PXR (Nature Communications, 2025). I also worked on quinazoline ligands of CAR (2023)." aria-pressed="false"><img src="assets/targets/car.webp?v=3" width="100" height="100" alt="" loading="lazy">CAR</button>
-        <button data-t="fxr" data-full="Farnesoid X receptor" data-class="Nuclear receptor" data-pdb="1OSH" data-note="Part of a multitarget series with PPARα and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/fxr.webp?v=3" width="100" height="100" alt="" loading="lazy">FXR</button>
-        <button data-t="lxr" data-full="Liver X receptor alpha" data-class="Nuclear receptor" data-pdb="3IPQ" data-note="Part of a multitarget series with PPARα and FXR (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/lxr.webp?v=3" width="100" height="100" alt="" loading="lazy">LXRα</button>
-        <button data-t="ppar" data-full="Peroxisome proliferator-activated receptor alpha" data-class="Nuclear receptor" data-pdb="2P54" data-note="Part of a multitarget series with FXR and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/ppar.webp?v=3" width="100" height="100" alt="" loading="lazy">PPARα</button>
-        <button data-t="wdr5" data-full="WD repeat-containing protein 5" data-class="Scaffold protein" data-pdb="4QL1" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/wdr5.webp?v=3" width="100" height="100" alt="" loading="lazy">WDR5</button>
-        <button data-t="jak2" data-full="Janus kinase 2" data-class="Tyrosine kinase" data-pdb="6VGL" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/jak2.webp?v=3" width="100" height="100" alt="" loading="lazy">JAK2</button>
-        <button data-t="irak4" data-full="Interleukin-1 receptor-associated kinase 4" data-class="Serine/threonine kinase" data-pdb="2NRU" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/irak4.webp?v=3" width="100" height="100" alt="" loading="lazy">IRAK4</button>
-        <button data-t="smarca2" data-full="Chromatin remodelling ATPase" data-class="Bromodomain shown" data-pdb="6HAZ" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/smarca2.webp?v=3" width="100" height="100" alt="" loading="lazy">SMARCA2</button>
-        <button data-t="cbp" data-full="CREB-binding protein" data-class="Bromodomain shown" data-pdb="4NYX" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/cbp.webp?v=3" width="100" height="100" alt="" loading="lazy">CBP/p300</button>
-        <button data-t="btk" data-full="Bruton’s tyrosine kinase" data-class="Tyrosine kinase" data-pdb="3GEN" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/btk.webp?v=3" width="100" height="100" alt="" loading="lazy">BTK</button>
-        </div>
+        <button data-t="pxr" data-full="Pregnane X receptor" data-class="Nuclear receptor" data-pdb="1NRL" data-note="My main target: the antagonist MI891, the degrader MI1013 and two predicted allosteric sites." aria-pressed="true"><img src="assets/targets/pxr.webp?v=4" width="100" height="100" alt="" loading="lazy">PXR</button>
+        <button data-t="ht2c" data-full="Serotonin receptor 2C" data-class="G protein-coupled receptor" data-pdb="6BQG" data-note="Positive allosteric modulators for an anti-obesity project, and indole agonists (Bioorganic Chemistry, 2021)." aria-pressed="false"><img src="assets/targets/ht2c.webp?v=4" width="100" height="100" alt="" loading="lazy">5-HT2C</button>
+        <button data-t="car" data-full="Constitutive androstane receptor" data-class="Nuclear receptor" data-pdb="1XVP" data-note="MI-883 activates CAR while it blocks PXR (Nature Communications, 2025). I also worked on quinazoline ligands of CAR (2023)." aria-pressed="false"><img src="assets/targets/car.webp?v=4" width="100" height="100" alt="" loading="lazy">CAR</button>
+        <button data-t="fxr" data-full="Farnesoid X receptor" data-class="Nuclear receptor" data-pdb="1OSH" data-note="Part of a multitarget series with PPARα and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/fxr.webp?v=4" width="100" height="100" alt="" loading="lazy">FXR</button>
+        <button data-t="lxr" data-full="Liver X receptor alpha" data-class="Nuclear receptor" data-pdb="3IPQ" data-note="Part of a multitarget series with PPARα and FXR (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/lxr.webp?v=4" width="100" height="100" alt="" loading="lazy">LXRα</button>
+        <button data-t="ppar" data-full="Peroxisome proliferator-activated receptor alpha" data-class="Nuclear receptor" data-pdb="2P54" data-note="Part of a multitarget series with FXR and LXRα (European Journal of Medicinal Chemistry, 2026)." aria-pressed="false"><img src="assets/targets/ppar.webp?v=4" width="100" height="100" alt="" loading="lazy">PPARα</button>
+        <button data-t="wdr5" data-full="WD repeat-containing protein 5" data-class="Scaffold protein" data-pdb="4QL1" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/wdr5.webp?v=4" width="100" height="100" alt="" loading="lazy">WDR5</button>
+        <button data-t="jak2" data-full="Janus kinase 2" data-class="Tyrosine kinase" data-pdb="6VGL" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/jak2.webp?v=4" width="100" height="100" alt="" loading="lazy">JAK2</button>
+        <button data-t="irak4" data-full="Interleukin-1 receptor-associated kinase 4" data-class="Serine/threonine kinase" data-pdb="2NRU" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/irak4.webp?v=4" width="100" height="100" alt="" loading="lazy">IRAK4</button>
+        <button data-t="smarca2" data-full="Chromatin remodelling ATPase" data-class="Bromodomain shown" data-pdb="6HAZ" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/smarca2.webp?v=4" width="100" height="100" alt="" loading="lazy">SMARCA2</button>
+        <button data-t="cbp" data-full="CREB-binding protein" data-class="Bromodomain shown" data-pdb="4NYX" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/cbp.webp?v=4" width="100" height="100" alt="" loading="lazy">CBP/p300</button>
+        <button data-t="btk" data-full="Bruton’s tyrosine kinase" data-class="Tyrosine kinase" data-pdb="3GEN" data-note="Degrader screening at Aragen Life Sciences." aria-pressed="false"><img src="assets/targets/btk.webp?v=4" width="100" height="100" alt="" loading="lazy">BTK</button>
       </div>
     </div>
     <p class="source">Bound ligands are the ones in the public crystal structures, not my compounds.</p>
@@ -78,8 +76,8 @@
 </main>
 <nav class="next" aria-label="Next page"><a href="pxr.html"><span>Next</span> PXR</a></nav>
 <footer>© 2026 Rajamanikkam Kamaraj</footer>
-<script src="assets/site.js?v=3" defer></script>
-<script src="assets/finds.js?v=3" defer></script>
-<script type="module" src="assets/targets.js?v=3"></script>
+<script src="assets/site.js?v=4" defer></script>
+<script src="assets/finds.js?v=4" defer></script>
+<script type="module" src="assets/targets.js?v=4"></script>
 </body>
 </html>
