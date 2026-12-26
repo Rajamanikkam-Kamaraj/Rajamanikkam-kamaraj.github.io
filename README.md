@@ -8,7 +8,7 @@ Static pages, no build step. `index.html` is the front page and does not scroll;
 | --- | --- |
 | index, pxr | `receptor.js` (`data-view` on each step picks the camera view) |
 | about | `about.js`, `firefly.js` (its first lines say how to remove it) |
-| research | `finds.js`, `dose3d.js`, `targets.js` |
+| research | `finds3d.js`, `targets.js` |
 | pxr | `cell.js`, `liver.js` |
 | allosteric | `sites.js`, `pam.js` |
 | protacs | `protac.js`, `dose.js` |

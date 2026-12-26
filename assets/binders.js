@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {calm,$,load,mat} from './viewer.js?v=8';
+import {calm,$,load,mat} from './viewer.js?v=9';
 // rows of mini-proteins on one canvas: each tile is a small viewport, so the page needs a single WebGL context
 const box=$('.binders'), canvas=box.querySelector('canvas'), spots=[...box.querySelectorAll('.spot')];
 const COL=[0xffb648,0x4fc9b0,0xff7a62,0x86a8dc,0xb58cf0,0x8fd16a,0xf07fb4,0x5cc4ee,0xcfe05a,0x6f8dff,0xff5d73,0xdcbf9c];
