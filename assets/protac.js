@@ -1,4 +1,4 @@
-import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=15';
+import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=16';
 const glass=(c,o)=>mat(c,{transparent:true,opacity:o,depthWrite:false}), glowing=(c,i=0)=>mat(c,{emissive:c,emissiveIntensity:i});
 // PROTAC complex: target up, ligase down, PROTAC stays
 let apart=0; const pull=$('#pull'); let pm=null;
