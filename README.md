@@ -20,3 +20,5 @@ Static pages, no build step. `index.html` is the front page and does not scroll;
 Preview through a local server (`python -m http.server`), because browsers block modules opened from disk. Structures come from the Protein Data Bank; the entries are named on the pages. The liver shape is from the Human Reference Atlas (CC BY 4.0).
 
 Every file link carries a version, so browsers fetch the new file after an update. Raise it before each push: `sed -i 's/?v=[0-9]*/?v=3/g' *.html assets/*.js assets/site.css`
+
+Preview pictures for shared links are in `assets/share` (1200 x 630, one per page). Visits are counted in `site.js` through abacus.jasoncameron.dev, without cookies.

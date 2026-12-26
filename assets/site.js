@@ -32,3 +32,9 @@ if(!calm){
 }
 // light under the cursor
 $$('.finds>li,.news>li').forEach(li=>li.addEventListener('pointermove',e=>{const b=li.getBoundingClientRect();li.style.setProperty('--mx',e.clientX-b.left+'px');li.style.setProperty('--my',e.clientY-b.top+'px')},{passive:true}));
+
+// visit counter: one count per browser session, no cookies; the number stays hidden if the service does not answer
+{const out=$('#visits'), first=!sessionStorage.getItem('counted');
+if(location.hostname.endsWith('.github.io')&&(first||out))fetch(`https://abacus.jasoncameron.dev/${first?'hit':'get'}/${location.hostname}/visits`).then(r=>r.ok?r.json():Promise.reject()).then(({value})=>{sessionStorage.setItem('counted',1);if(!out)return;
+  out.hidden=false;const b=out.querySelector('b'),show=n=>b.textContent=n.toLocaleString('en');if(calm)return show(value);
+  new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),run=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1400));show(Math.round(value*(1-(1-p)**3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}).observe(out)}).catch(()=>{})}
