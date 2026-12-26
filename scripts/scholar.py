@@ -23,9 +23,16 @@ def block(html, today):
     per = {years[-int(z)]: int(n) for z, n in bars}
     top = max(per.values(), default=1)
     rows = ''.join(f'<tr><th scope="row">{n}</th><td>{cells[2*i]}</td><td>{cells[2*i+1]}</td></tr>' for i, n in enumerate(['Citations', 'h-index', 'i10-index']))
-    lis = ''.join(f'<li><b>{per.get(y, 0)}</b><i style="height:{round(per.get(y, 0) / top * 90)}px"></i><span>{y}</span></li>' for y in years)
+    vals = [per.get(y, 0) for y in years]
+    n, base, tall, slot = len(years), 200, 150, 540 / len(years)
+    pts = [(round(10 + slot * (i + .5), 1), round(base - v / top * tall, 1)) for i, v in enumerate(vals)]
+    bars = ''.join(f'<rect x="{x - slot * .26:.1f}" y="{y}" width="{slot * .52:.1f}" height="{base - y:.1f}" rx="2" style="transition-delay:{i * 90}ms"/>'
+                   f'<text x="{x}" y="{y - 12}" class="n">{v}</text><text x="{x}" y="228">{yr}</text>' for i, ((x, y), v, yr) in enumerate(zip(pts, vals, years)))
+    line = ' '.join(f'{x},{y}' for x, y in pts)
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="4.5"/>' for x, y in pts)
+    label = 'Citations per year: ' + ', '.join(f'{yr} {v}' for yr, v in zip(years, vals))
     return (f'<!-- scholar:start -->\n      <table><tr><td></td><th scope="col">All</th><th scope="col">{since[0]}</th></tr>{rows}</table>\n'
-            f'      <ul class="years cites" aria-label="Citations per year">{lis}</ul>\n'
+            f'      <svg class="cites" viewBox="0 0 560 240" role="img" aria-label="{label}">{bars}<polyline points="{line}" pathLength="1"/>{dots}</svg>\n'
             f'      <p class="source">From <a href="{URL.replace("&", "&amp;")}" target="_blank" rel="noopener">Google Scholar</a>, {today.day} {today:%B %Y}.</p>\n      <!-- scholar:end -->')
 
 def main():
