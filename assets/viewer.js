@@ -11,7 +11,7 @@ export function viewer(canvas,dist,first,tick){
   const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.3;
   const world=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.1,100), g=new THREE.Group(); cam.position.z=dist; world.add(g,new THREE.HemisphereLight(0xdcebff,0x12343a,1.6));
   for(const[c,i,x,y,z]of[[0xffffff,2.6,4,6,8],[0x4fd0c0,1.6,-6,-2,-5]]){const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);world.add(l)}
-  const v={g,cam,yaw:0,pitch:0}; let on=false,last=0,held=null,ready=false;
+  const v={g,cam,r,yaw:0,pitch:0}; let on=false,last=0,held=null,ready=false;
   canvas.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!held)return;v.yaw+=(e.clientX-held[0])*.01;v.pitch=Math.max(-1.4,Math.min(1.4,v.pitch+(e.clientY-held[1])*.008));held=[e.clientX,e.clientY];v.touched=true});
   for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,()=>held=null);

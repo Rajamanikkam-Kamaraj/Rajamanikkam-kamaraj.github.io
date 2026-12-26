@@ -6,10 +6,10 @@ Static pages, no build step. `index.html` is the front page and does not scroll;
 
 | Page | Scripts |
 | --- | --- |
-| index, research, pxr | `receptor.js` (`data-view` on each step picks the camera view) |
-| about | `about.js`, `fireflies.js` (its first lines say how to remove it) |
-| research | `finds.js`, `liver.js`, `targets.js` |
-| pxr | `cell.js` |
+| index, pxr | `receptor.js` (`data-view` on each step picks the camera view) |
+| about | `about.js`, `firefly.js` (its first lines say how to remove it) |
+| research | `finds.js`, `targets.js` |
+| pxr | `cell.js`, `liver.js` |
 | allosteric | `sites.js`, `pam.js` |
 | protacs | `protac.js`, `dose.js` |
 | peptixr | `peptixr.js`, `binders.js` |
@@ -17,6 +17,6 @@ Static pages, no build step. `index.html` is the front page and does not scroll;
 | publications | `pubs.js` (also reads new papers from ORCID) |
 | contact | `plate.js` |
 
-Preview through a local server (`python -m http.server`), because browsers block modules opened from disk. Structures come from the Protein Data Bank; the entries are named on the pages.
+Preview through a local server (`python -m http.server`), because browsers block modules opened from disk. Structures come from the Protein Data Bank; the entries are named on the pages. The liver shape is from the Human Reference Atlas (CC BY 4.0).
 
 Every file link carries a version, so browsers fetch the new file after an update. Raise it before each push: `sed -i 's/?v=[0-9]*/?v=3/g' *.html assets/*.js assets/site.css`

@@ -28,7 +28,7 @@ const blob=(g,x,y,r,rgb,t,a=1)=>{g.beginPath();for(let k=0;k<=TAU;k+=.12){const 
 // entrances on scroll
 if(!calm){
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  $$('.orbit,.night,.me h2,.me h1,.me h3,.me p,.path li,.over .sub,.collab li,.path,.finds>li,.news>li,.split>div,.split>figure,.cards>li,.stages>li').forEach(el=>{el.classList.add('wait',...el.matches('.path')?[]:['rise']);el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)*90+'ms');seen.observe(el)});
+  $$('.orbit,.me h2,.me h1,.me h3,.me p,.path li,.over .sub,.collab li,.path,.finds>li,.news>li,.split>div,.split>figure,.cards>li,.stages>li').forEach(el=>{el.classList.add('wait',...el.matches('.path')?[]:['rise']);el.style.setProperty('--d',[...el.parentElement.children].indexOf(el)*90+'ms');seen.observe(el)});
 }
 // light under the cursor
 $$('.finds>li,.news>li').forEach(li=>li.addEventListener('pointermove',e=>{const b=li.getBoundingClientRect();li.style.setProperty('--mx',e.clientX-b.left+'px');li.style.setProperty('--my',e.clientY-b.top+'px')},{passive:true}));

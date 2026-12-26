@@ -13,7 +13,7 @@ fetch('https://pub.orcid.org/v3.0/0000-0001-7115-0178/works',{headers:{Accept:'a
     const doi=w['external-ids']?.['external-id']?.find(e=>e['external-id-type']==='doi')?.['external-id-value']?.toLowerCase();
     if(w.type!=='journal-article'||!/^10\.\d{4,9}\/\S+$/.test(doi||'')||known.has(doi))return; known.add(doi);
     const li=document.createElement('li');li.className='pub';li.dataset.doi=doi;
-    li.innerHTML='<span class="year"></span><div><h3><a target="_blank" rel="noopener"></a></h3><p><cite></cite></p></div><span class="role">New</span>';
+    li.innerHTML='<span class="year"></span><div><h2><a target="_blank" rel="noopener"></a></h2><p><cite></cite></p></div><span class="role">New</span>';
     li.querySelector('.year').textContent=w['publication-date']?.year?.value||'';
     const a=li.querySelector('a');a.href='https://doi.org/'+doi;a.textContent=w.title.title.value.replace(/<[^>]+>/g,'');
     li.querySelector('cite').textContent=w['journal-title']?.value||'';list.prepend(li)});
