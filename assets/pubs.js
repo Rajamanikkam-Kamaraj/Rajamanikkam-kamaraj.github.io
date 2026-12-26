@@ -25,3 +25,6 @@ fetch('https://pub.orcid.org/v3.0/0000-0001-7115-0178/works',{headers:{Accept:'a
     const a=li.querySelector('a');a.href='https://doi.org/'+doi;a.textContent=w.title.title.value.replace(/<[^>]+>/g,'');
     li.querySelector('cite').textContent=w['journal-title']?.value||'';list.prepend(li)});
   $('#pubcount').textContent=$$('.pub').length;showYears();showPubs()}).catch(()=>{}); // offline: the built-in list stands
+// cover loops play only on screen, and never for reduced motion (the poster stays)
+const playing=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.2});
+$$('video.cover').forEach(v=>playing.observe(v));

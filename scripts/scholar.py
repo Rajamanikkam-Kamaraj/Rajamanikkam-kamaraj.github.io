@@ -26,10 +26,18 @@ def block(html, today):
     vals = [per.get(y, 0) for y in years]
     n, base, tall, slot = len(years), 200, 150, 540 / len(years)
     pts = [(round(10 + slot * (i + .5), 1), round(base - v / top * tall, 1)) for i, v in enumerate(vals)]
-    bars = ''.join(f'<rect x="{x - slot * .26:.1f}" y="{y}" width="{slot * .52:.1f}" height="{base - y:.1f}" rx="2" style="transition-delay:{i * 90}ms"/>'
-                   f'<text x="{x}" y="{y - 12}" class="n">{v}</text><text x="{x}" y="228">{yr}</text>' for i, ((x, y), v, yr) in enumerate(zip(pts, vals, years)))
+    # each bar a small 3D block (front, side, top); the latest year in amber with a pulsing dot
+    def block(i, x, y, v, yr):
+        w, dx, dy, last = slot * .5, 9, 7, i == n - 1
+        l, r = x - w / 2, x + w / 2
+        return (f'<g class="bar{" now" if last else ""}" style="transition-delay:{i * 90}ms">'
+                f'<polygon class="side" points="{r:.1f},{y} {r + dx:.1f},{y - dy} {r + dx:.1f},{base - dy} {r:.1f},{base}"/>'
+                f'<polygon class="top" points="{l:.1f},{y} {l + dx:.1f},{y - dy} {r + dx:.1f},{y - dy} {r:.1f},{y}"/>'
+                f'<rect x="{l:.1f}" y="{y}" width="{w:.1f}" height="{base - y:.1f}"/></g>'
+                f'<text x="{x + dx / 2:.1f}" y="{y - dy - 10}" class="n{" now" if last else ""}">{v}</text><text x="{x}" y="228">{yr}</text>')
+    bars = ''.join(block(i, x, y, v, yr) for i, ((x, y), v, yr) in enumerate(zip(pts, vals, years)))
     line = ' '.join(f'{x},{y}' for x, y in pts)
-    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="4.5"/>' for x, y in pts)
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="4.5"{' class="now"' if i == n - 1 else ''}/>' for i, (x, y) in enumerate(pts))
     label = 'Citations per year: ' + ', '.join(f'{yr} {v}' for yr, v in zip(years, vals))
     return (f'<!-- scholar:start -->\n      <table><tr><td></td><th scope="col">All</th><th scope="col">{since[0]}</th></tr>{rows}</table>\n'
             f'      <svg class="cites" viewBox="0 0 560 240" role="img" aria-label="{label}">{bars}<polyline points="{line}" pathLength="1"/>{dots}</svg>\n'
