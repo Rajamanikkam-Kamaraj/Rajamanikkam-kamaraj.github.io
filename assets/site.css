@@ -25,7 +25,7 @@ a:hover{color:#ffd08a}
 .act{position:relative}
 .pin{position:absolute;inset:0}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.front .stage{background:url(poster.jpg?v=4) 100% 50%/cover}
+.front .stage{background:url(poster.jpg?v=5) 100% 50%/cover}
 .stage.live,.inner .stage{background:radial-gradient(ellipse 60% 70% at 70% 48%,#12343c,#0a1f26 55%,var(--ground))}
 .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .stage canvas:active{cursor:grabbing}
@@ -207,6 +207,8 @@ html:has(.family){scroll-padding-top:128px}
   .face{width:76px;height:76px;margin-bottom:16px}
   .hint{display:none}
   .split,.split.flip{grid-template-columns:minmax(0,1fr)}.split figure,.split.flip figure{order:-1}
+  /* phones: heading, then the picture, then the text */
+  .split:not(.contact .split):has(>div>:is(h1,h2)){display:flex;flex-direction:column;align-items:stretch;gap:0}.split:not(.contact .split):has(>div>:is(h1,h2))>div{display:contents}.split:not(.contact .split):has(>div>:is(h1,h2)) :is(h1,h2){order:-2}.split:not(.contact .split):has(>div>:is(h1,h2)) figure{margin-bottom:24px}
   .pub{grid-template-columns:minmax(0,1fr);gap:4px}.role{text-align:left}
   .news li,.me,.gallery,.collab{grid-template-columns:minmax(0,1fr)}.news li{gap:4px}
   .me img{max-width:220px}.finds{grid-template-columns:minmax(0,1fr)}
