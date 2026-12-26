@@ -1,6 +1,6 @@
 // 3D axolotl: every part is a tube swept along a curve, so the body can swim and one front leg can grow with the slider
 import * as THREE from 'three';
-import {calm,$,viewer} from './viewer.js?v=6';
+import {calm,$,viewer} from './viewer.js?v=7';
 const grow=$('#grow'), stageOut=$('#stage-out'), STAGES=[[.14,'Wound: skin closes over the stump'],[.42,'Blastema: a bud of dividing cells'],[.72,'Growth: the bud lengthens and flattens'],[.94,'Pattern: fingers appear'],[2,'A complete leg']];
 let k=.3, byHand=false; const tell=()=>{const s=STAGES.find(s=>k<s[0])[1];if(stageOut.textContent!==s)stageOut.textContent=s;grow.setAttribute('aria-valuetext',s)};
 grow.oninput=()=>{byHand=true;k=grow.value/100;tell()}; tell();
