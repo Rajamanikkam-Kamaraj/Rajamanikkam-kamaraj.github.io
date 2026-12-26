@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=13';
+import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=14';
 // allosteric sites on the surface; the chosen one glows. Vertex colour: r = ambient occlusion, g = site number / 4. Residues: Kamaraj et al., Cells 2022, 11, 2974
 const SITE={1:{c:0x2f7dff,dir:[-1.06,1.25,.92],note:'AF-2 is where coactivators and corepressors dock. A molecule bound here could keep them out. Fifteen residues form the site, and Lys277 probably acts as a charge clamp.'},
   2:{c:0xff9a3d,dir:[-1.54,1.57,-1.14],note:'BF-3 was first described in the androgen receptor. We aligned the sequences and located the fourteen matching residues in PXR.'},

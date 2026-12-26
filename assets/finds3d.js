@@ -1,7 +1,7 @@
 // moving 3D drawings for the key findings on the research page
 // dose curve from the published IC50 of MI891 (J. Med. Chem., 2025): PXR falls, CAR stays at baseline. Schematic, not raw data
 import * as THREE from 'three';
-import {calm,$,load,viewer,ease} from './viewer.js?v=13';
+import {calm,$,load,viewer,ease} from './viewer.js?v=14';
 const W=8.4, H=2.7, IC=Math.log10(378), X=c=>(c/4-.5)*W, PXR=c=>.42+(H-.42)/(1+10**(c-IC)), CAR=()=>.3, BACK=-.75, FRONT=.75;
 const paint=(w,h,draw)=>{const e=document.createElement('canvas');e.width=w;e.height=h;draw(e.getContext('2d'));const t=new THREE.CanvasTexture(e);t.colorSpace=THREE.SRGBColorSpace;return t};
 const spot=paint(64,64,g=>{const f=g.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,'#fff');f.addColorStop(.2,'rgba(255,255,255,.6)');f.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=f;g.fillRect(0,0,64,64)});
