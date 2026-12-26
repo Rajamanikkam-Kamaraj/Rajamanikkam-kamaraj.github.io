@@ -33,8 +33,10 @@ if(!calm){
 // light under the cursor
 $$('.finds>li,.news>li').forEach(li=>li.addEventListener('pointermove',e=>{const b=li.getBoundingClientRect();li.style.setProperty('--mx',e.clientX-b.left+'px');li.style.setProperty('--my',e.clientY-b.top+'px')},{passive:true}));
 
-// visit counter: one count per browser session, no cookies; the number stays hidden if the service does not answer
-{const out=$('#visits'), first=!sessionStorage.getItem('counted');
-if(location.hostname.endsWith('.github.io')&&(first||out))fetch(`https://abacus.jasoncameron.dev/${first?'hit':'get'}/${location.hostname}/visits`).then(r=>r.ok?r.json():Promise.reject()).then(({value})=>{sessionStorage.setItem('counted',1);if(!out)return;
+// visit counter: one count per browser and day, robots left out, no cookies. Opening any page with ?me once stops counting that browser
+{const out=$('#visits'), day=new Date().toISOString().slice(0,10), box={get:()=>{try{return localStorage.getItem('counted')}catch{return day}},set:v=>{try{localStorage.setItem('counted',v)}catch{}}};
+if(new URLSearchParams(location.search).has('me'))box.set('never');
+const seen=box.get(), first=seen!==day&&seen!=='never'&&!navigator.webdriver&&!/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent);
+if(location.hostname.endsWith('.github.io')&&(first||out))fetch(`https://abacus.jasoncameron.dev/${first?'hit':'get'}/${location.hostname}/visits`).then(r=>r.ok?r.json():Promise.reject()).then(({value})=>{if(first)box.set(day);if(!out)return;
   out.hidden=false;const b=out.querySelector('b'),show=n=>b.textContent=n.toLocaleString('en');if(calm)return show(value);
   new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now(),run=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1400));show(Math.round(value*(1-(1-p)**3)));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}).observe(out)}).catch(()=>{})}
