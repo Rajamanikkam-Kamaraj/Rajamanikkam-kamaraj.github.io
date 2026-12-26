@@ -8,7 +8,6 @@ export const amber=()=>new THREE.MeshStandardMaterial({color:0xffa52e,emissive:0
 
 // one small scene per figure: drag to turn, draws only while on screen
 export function viewer(canvas,dist,first,tick){
-  if(!canvas)return; // a page may show only some of the drawings
   const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.3;
   const world=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.1,100), g=new THREE.Group(); cam.position.z=dist; world.add(g,new THREE.HemisphereLight(0xdcebff,0x12343a,1.6));
   for(const[c,i,x,y,z]of[[0xffffff,2.6,4,6,8],[0x4fd0c0,1.6,-6,-2,-5]]){const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);world.add(l)}
