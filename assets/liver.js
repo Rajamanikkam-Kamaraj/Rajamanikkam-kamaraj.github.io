@@ -1,7 +1,7 @@
 // a cinematic liver (outline from the Human Reference Atlas, Visible Human male) and three microscope-style views that follow the published changes.
 // Statements follow Biomed. Pharmacother. 2026, 197, 119168 (MI891) and Nat. Commun. 2025, 16, 1418 (MI-883)
 import * as THREE from 'three';
-import {calm,$,load,viewer,ease} from './viewer.js?v=17';
+import {calm,$,load,viewer,ease} from './viewer.js?v=18';
 const ARM={
   diet:{fat:1,chol:1,bile:.4,act:'None. This is the comparison group.',did:'Fat collects in droplets inside the liver cells.',model:'Humanized PXR and CAR mice on a rich diet',f:['','High on this diet'],c:['','High on this diet'],b:['','Starting level']},
   mi891:{fat:.3,chol:null,bile:null,act:'Blocks PXR',did:'Lowered liver triglyceride, with fewer and smaller droplets. The fat-making genes Scd1, Thrsp and Acaca went down. Blood triglyceride did not change.',model:'Female mice, high-fat diet, five daily doses',f:['↓','Lower'],c:['','Not reported'],b:['','Not reported']},
