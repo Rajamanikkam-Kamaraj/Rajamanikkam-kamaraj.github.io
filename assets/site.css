@@ -25,7 +25,7 @@ a:hover{color:#ffd08a}
 .act{position:relative}
 .pin{position:absolute;inset:0}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.front .stage{background:url(poster.jpg?v=12) 100% 50%/cover}
+.front .stage{background:url(poster.jpg?v=13) 100% 50%/cover}
 .stage.live,.inner .stage{background:radial-gradient(ellipse 60% 70% at 70% 48%,#12343c,#0a1f26 55%,var(--ground))}
 .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .stage canvas:active{cursor:grabbing}
@@ -235,3 +235,6 @@ html:has(.family){scroll-padding-top:128px}
 @media(max-width:820px){.visits{text-align:left}}
 .social a{display:inline-flex;align-items:center;gap:8px}.social svg{fill:currentColor;flex:none}
 .contact .split figure{width:100%;max-width:440px;justify-self:center}
+/* Work with me: room after the plate, between the four offers, and before the contact details */
+.contact .finds{margin-top:84px;row-gap:60px}.contact .end{margin-top:84px}.contact .links{margin-top:0}.contact .mail{margin-top:40px}.contact .social{margin-top:26px}
+@media(max-width:820px){.contact .finds{margin-top:60px;row-gap:44px}.contact .end{margin-top:60px}}
