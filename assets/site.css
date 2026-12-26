@@ -25,7 +25,7 @@ a:hover{color:#ffd08a}
 .act{position:relative}
 .pin{position:absolute;inset:0}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.front .stage{background:url(poster.jpg?v=7) 100% 50%/cover}
+.front .stage{background:url(poster.jpg?v=8) 100% 50%/cover}
 .stage.live,.inner .stage{background:radial-gradient(ellipse 60% 70% at 70% 48%,#12343c,#0a1f26 55%,var(--ground))}
 .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .stage canvas:active{cursor:grabbing}
@@ -96,7 +96,7 @@ input::placeholder{color:var(--muted)}
 .finds>li:before,.news>li:before{content:'';position:absolute;inset:0 -18px;z-index:-1;border-radius:10px;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#1d4a55,transparent 72%)}
 .finds>li:hover:before,.news>li:hover:before{opacity:1}
 .news h2{transition:translate .35s}.news>li:hover h2{translate:8px 0}
-.finds canvas{display:block;width:100%;height:190px;margin-bottom:20px}
+.finds canvas{display:block;width:100%;height:240px;margin-bottom:20px}
 #plate{aspect-ratio:1.42;cursor:crosshair}.seg.controls{gap:0}
 .over{position:relative;z-index:1;background:var(--ground);border-block:1px solid var(--line)}
 .over .wide{padding-block:clamp(80px,9vw,130px)}
@@ -197,7 +197,7 @@ html:has(.family){scroll-padding-top:128px}
   .cards,.stages{grid-template-columns:minmax(0,1fr)}.cards li,.cards li:nth-child(-n+2){grid-column:auto}.stages{gap:0}.stages li,.stages li:nth-child(n){border-top:0;border-left:4px solid;padding:10px 0 14px 20px}
   .stages li:nth-child(1){border-color:#4fc9b0}.stages li:nth-child(2){border-color:var(--ligand)}.stages li:nth-child(3){border-color:#a8604f}.stages li:nth-child(4){border-color:#7b4a4a}.here:before{left:-10px;top:14px}
   .front .step{padding-bottom:0}
-  .finds canvas{height:170px}.contact .split figure{order:1}
+  .finds canvas{height:200px}.contact .split figure{order:1}
   .binders ul{grid-template-columns:repeat(2,minmax(0,1fr))}.clay .path:before{width:2px;height:100%;left:-2px;top:0}.path.wait:before{transform:scaleY(0)}.orbit{width:220px;margin:34px auto 20px}
   .bar .menu{display:block;padding:11px 16px}
   #nav{display:none;position:absolute;inset:68px 0 auto;background:var(--ground);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 20px 20px}

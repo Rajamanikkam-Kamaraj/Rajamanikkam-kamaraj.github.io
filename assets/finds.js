@@ -8,14 +8,7 @@ const finds=[
       const x=cx-R*.5+(enters?go*R*1.05:Math.sin(go*9.4)*R*.06),y=cy+(calm?0:Math.sin(t*1.7+i)*3);
       blob(g,x,y,R*.27,BLUE,t+i,a);glow(g,mix(cx-R*.9,x,dock),mix(cy-R*1.05,y,dock),4.5,AMBER,a);
       text(g,n,cx,h-6,'#e9f1ef')})},
-  // dose curve from the published IC50; CAR stays at baseline (J. Med. Chem., 2025)
-  (g,w,h,t)=>{const L=w*.08,R=w*.8,T=h*.14,B=h*.8,X=c=>L+(R-L)*c/4,Y=c=>mix(B-h*.16,T,1/(1+10**(c-Math.log10(378)))),p=calm?1:Math.min(1,t%8/4.5),end=4*p;
-    g.strokeStyle='#21414a';g.lineWidth=1.5;g.beginPath();g.moveTo(L,T-8);g.lineTo(L,B);g.lineTo(R,B);g.stroke();
-    const ic=Math.log10(378);if(end>ic){g.setLineDash([4,5]);g.strokeStyle='#ffb648';g.beginPath();g.moveTo(X(ic),Y(ic));g.lineTo(X(ic),B);g.stroke();g.setLineDash([]);text(g,'IC₅₀ 378 nM',X(ic),h-6,'#ffb648')}
-    g.lineWidth=3;g.lineJoin='round';
-    g.strokeStyle='#86a8dc';g.beginPath();for(let c=0;c<=end;c+=.05)g.lineTo(X(c),Y(c));g.stroke();
-    g.strokeStyle='#4fc9b0';g.beginPath();g.moveTo(L,B-9);g.lineTo(X(end),B-9);g.stroke();
-    glow(g,X(end),Y(end),5,BLUE,1);glow(g,X(end),B-9,4,TEAL,1);text(g,'PXR',R+14,Y(4)-6,'#86a8dc','left');text(g,'CAR',R+14,B-2,'#4fc9b0','left')},
+  null, // the MI891 dose curve is in dose3d.js
   // the PROTAC brings the ligase, PXR is tagged and lost (J. Med. Chem., 2025)
   (g,w,h,t)=>{const p=calm?.5:t%8/8,near=part(p,.05,.32),tag=part(p,.38,.58),gone=part(p,.62,.8),back=part(p,.9,1),cy=h*.48,r=h*.22,mx=w*.5,xp=mx-mix(w*.24,r*1.35,near),xl=mx+mix(w*.3,r*1.35,near)+gone*(1-back)*w*.06,on=calm?1:1-back;
     g.lineWidth=4;g.strokeStyle=`rgba(${AMBER},${.9*on})`;g.beginPath();for(let k=0;k<=1;k+=.05)g.lineTo(mix(mx-r*.55,mx+r*.55,k),cy+Math.sin(k*TAU*1.5+(calm?0:t*3))*4);g.stroke();
