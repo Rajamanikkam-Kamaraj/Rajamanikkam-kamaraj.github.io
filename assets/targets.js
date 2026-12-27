@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=20';
+import {calm,$,load,mat,amber,viewer,ease} from './viewer.js?v=21';
 // twelve targets, each model fetched when first chosen
 const COL={pxr:0x86a8dc,car:0x4fc9b0,fxr:0x8fd16a,lxr:0xcfe05a,ppar:0xff7a62,ht2c:0xf07fb4,wdr5:0xb58cf0,jak2:0x5cc4ee,irak4:0xe06fd0,smarca2:0x6f8dff,cbp:0xdcbf9c,btk:0xff5d73};
 const cache={}, tb=$$('[data-t]'); let want='pxr';
